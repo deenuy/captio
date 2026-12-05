@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Extract transcripts from any Coursera course video instantly. VTT-powered accuracy, 100% local processing, works on Coursera Labs. The professional Coursera transcript extractor for students and researchers.">
+  <meta name="keywords" content="coursera transcript extractor, coursera transcript downloader, coursera video transcript generator, coursera text extractor, coursera to text, coursera transcript download, coursera caption extractor">
+  <meta name="author" content="Ditto">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://dittotranscriptgenerator.com/coursera-transcript-extractor">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Coursera Transcript Generator & Downloader | Extract Course Text">
+  <meta property="og:description" content="Extract clean, timestamp-free text from Coursera courses for your thesis, notes, or research papers. VTT-powered accuracy, 100% local processing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dittotranscriptgenerator.com/coursera-transcript-extractor">
+  <meta property="og:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Ditto Transcript Generator">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coursera Transcript Generator & Downloader | Extract Course Text">
+  <meta name="twitter:description" content="Extract clean, timestamp-free text from Coursera courses for your thesis, notes, or research papers. VTT-powered accuracy, 100% local processing.">
+  <meta name="twitter:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  
+  <link rel="icon" type="image/png" href="icons/icon32-bg.png">
+  <title>Coursera Transcript Generator & Downloader | Extract Course Text</title>
+  
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="images/ditto-transcript-logo-yellow.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="landing.css" as="style">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="udemy.css">
+  <link rel="stylesheet" href="coursera.css">
+  
+  <!-- SoftwareApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ditto — Coursera Transcript Extractor",
+    "description": "The privacy-first Coursera video transcript extractor. VTT-powered accuracy, 100% local processing, zero data harvesting. Instantly extract clean text from Coursera courses for academic research and citation.",
+    "applicationCategory": "BrowserExtension",
+    "operatingSystem": "Chrome, Edge, Brave",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jasper van de Ree",
+      "url": "https://jaspervanderee.com"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://dittotranscriptgenerator.com/coursera-transcript-extractor",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm",
+    "softwareVersion": "1.0",
+    "permissions": "activeTab, clipboardWrite"
+  }
+  </script>
+  
+  <!-- BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://dittotranscriptgenerator.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Video Transcript Generator",
+        "item": "https://dittotranscriptgenerator.com/video-transcript-generator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Coursera Transcript Extractor",
+        "item": "https://dittotranscriptgenerator.com/coursera-transcript-extractor"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a Coursera transcript downloader?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Ditto is the fastest way to download Coursera text directly to your clipboard or notes app. One click extracts the complete transcript with VTT-powered accuracy—ready for synthesis into your research papers or thesis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert Coursera video to text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the Ditto extension to rip the VTT track instantly. Navigate to any Coursera lesson, click the Ditto icon, and the full transcript is copied to your clipboard—clean, timestamp-free text perfect for academic citation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Ditto work on Coursera Labs and graded assignments?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Ditto processes everything locally in your browser, so it works on any Coursera content you can view—including Coursera Labs, guided projects, and graded assignment videos. Your course access credentials are never transmitted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is Ditto better than Coursera's built-in transcript?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Coursera's transcript sidebar is often hidden, disabled, or difficult to copy from. Ditto fetches the underlying VTT subtitle track directly, ensuring 100% word accuracy regardless of UI limitations. One click gives you clean, citation-ready text."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b701d444-20ee-4461-b605-13c0e882cefe"></script>
+</head>
+<body>
+  <!-- Scanline Overlay for Retrowave Effect -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-floor"></div>
+      <div class="sun"></div>
+    </div>
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/video-transcript-generator">Video Transcript Generator</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Coursera</span>
+    </nav>
+    
+    <div class="container hero-content">
+      <a href="/">
+        <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto - Privacy-First Transcript Generator" class="hero-logo">
+      </a>
+      
+      <!-- H1 - SEO headline (subtle) -->
+      <h1 class="hero-seo-headline">Coursera Transcript Generator & Downloader</h1>
+      
+      <!-- H2 - Visual headline (primary) -->
+      <h2 class="hero-visual-headline">The Professional Way to Convert Coursera to Text.</h2>
+      
+      <!-- Sovereign Solution Paragraph -->
+      <p class="sovereign-solution">
+        Built for students and academics who need to move fast. Ditto pierces Coursera Labs to extract clean, timestamp-free text ready for your thesis, notes, or research papers. Use our <strong>Coursera text extractor</strong> to rip the entire lesson into your clipboard with one click. No login, no cloud processing, no data tax.
+      </p>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary">
+        Add to Browser — It's Free
+      </a>
+      <span class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="badge-icon">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+        </svg>
+        Works on Coursera Labs & Guided Projects
+      </span>
+
+      <!-- 3-Step Process Guide -->
+      <div class="process-steps">
+        <div class="step step-1">
+          <div class="step-content">
+            <span class="step-number">1:</span>
+            <span class="step-text">Download Ditto</span>
+          </div>
+          <img src="images/arrow.svg" alt="" class="step-arrow" aria-hidden="true">
+        </div>
+        
+        <div class="step step-2">
+          <div class="step-content">
+            <span class="step-number">2:</span>
+            <span class="step-text">Open your Coursera course lesson</span>
+          </div>
+        </div>
+        
+        <div class="step step-3">
+          <div class="step-content">
+            <span class="step-number">3:</span>
+            <span class="step-text">Click the Ditto icon to extract the VTT transcript to your clipboard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghost UI Animation Demo -->
+      <div class="visual-guide coursera-theme">
+        <div class="ghost-browser">
+          <!-- Window Chrome -->
+          <div class="window-chrome">
+            <div class="traffic-lights">
+              <span class="light light-red"></span>
+              <span class="light light-yellow"></span>
+              <span class="light light-green"></span>
+            </div>
+            <div class="extension-area">
+              <div class="puzzle-icon" aria-label="Extensions">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20.5 11H19V7C19 5.9 18.1 5 17 5H13V3.5C13 2.12 11.88 1 10.5 1C9.12 1 8 2.12 8 3.5V5H4C2.9 5 2 5.9 2 7V10.8H3.5C5 10.8 6.2 12 6.2 13.5C6.2 15 5 16.2 3.5 16.2H2V20C2 21.1 2.9 22 4 22H7.8V20.5C7.8 19 9 17.8 10.5 17.8C12 17.8 13.2 19 13.2 20.5V22H17C18.1 22 19 21.1 19 20V16H20.5C21.88 16 23 14.88 23 13.5C23 12.12 21.88 11 20.5 11Z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coursera Video Mockup -->
+          <div class="video-player">
+            <div class="video-area">
+              <div class="play-button">
+                <img src="images/coursera-transcript-generator-logo.svg" alt="Coursera">
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-played"></div>
+              <div class="progress-scrubber"></div>
+            </div>
+          </div>
+
+          <!-- Extension Dropdown -->
+          <div class="extension-dropdown">
+            <div class="dropdown-item ditto-item">
+              <img src="icons/icon32-dark.png" alt="" class="ext-icon-img">
+              <span class="ext-name">Ditto</span>
+              <div class="pin-icon" aria-label="Pin extension">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M16 9V4H17C17.55 4 18 3.55 18 3C18 2.45 17.55 2 17 2H7C6.45 2 6 2.45 6 3C6 3.55 6.45 4 7 4H8V9C8 10.66 6.66 12 5 12V14H10.97V21L11.97 22L12.97 21V14H19V12C17.34 12 16 10.66 16 9Z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+            <div class="dropdown-item faded">
+              <div class="ext-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="ext-name">Other Extension</span>
+              <span class="pin-placeholder">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Cursor -->
+        <div class="cursor"></div>
+      </div>
+
+      <!-- Platform Badge -->
+      <div class="compatibility-inline">
+        <div class="compatibility-logos">
+          <div class="logo-track">
+            <img src="images/coursera-logo.svg" alt="Coursera transcript extractor" class="compat-logo compat-logo-active">
+            <img src="images/youtube-logo.svg" alt="YouTube compatible" class="compat-logo">
+            <img src="images/rumble-logo.svg" alt="Rumble compatible" class="compat-logo">
+            <img src="images/udemy-logo.svg" alt="Udemy compatible" class="compat-logo">
+            <img src="images/teachable-logo.svg" alt="Teachable compatible" class="compat-logo">
+            <img src="images/kajabi-logo.svg" alt="Kajabi compatible" class="compat-logo">
+            <!-- Duplicates for mobile scroll -->
+            <img src="images/coursera-transcript-generator-logo.svg" alt="" class="compat-logo compat-logo-dup compat-logo-active" aria-hidden="true">
+            <img src="images/youtube-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/rumble-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/udemy-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/teachable-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/kajabi-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+          </div>
+        </div>
+        <p class="compatibility-tagline">Also works with YouTube, Udemy, Teachable, Kajabi, and 100+ other platforms.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Privacy Trust Section -->
+  <section class="privacy-first" id="privacy">
+    <div class="container">
+      <h2 class="section-headline">Why Ditto Works Where Coursera's Transcript Fails</h2>
+      <p class="section-subline">Coursera's built-in transcript sidebar is often hidden or hard to copy from. Ditto extracts the full text cleanly via VTT.</p>
+      
+      <div class="privacy-grid">
+        <div class="privacy-card privacy-trust-highlight">
+          <img src="images/ditto-private.svg" alt="VTT-powered accuracy icon" class="privacy-icon-img">
+          <h3 class="privacy-title">VTT-Powered Accuracy</h3>
+          <p class="privacy-desc">Ditto fetches the underlying VTT subtitle track directly from Coursera's video player, ensuring <strong>100% word accuracy</strong>—even when the transcript sidebar is hidden or disabled. No OCR guessing, just the exact captions the course creator uploaded.</p>
+        </div>
+        
+        <div class="privacy-card">
+          <img src="images/ditto-secure.svg" alt="Local processing icon" class="privacy-icon-img">
+          <h3 class="privacy-title">100% Local Extraction</h3>
+          <p class="privacy-desc">Everything happens in your browser tab. Ditto reads caption data from the DOM—the same data already loaded on your screen. Works on <strong>any Coursera course you have access to</strong>, including Coursera Plus and enterprise accounts. We never see your credentials.</p>
+        </div>
+        
+        <div class="privacy-card">
+          <img src="images/ditto-open-source.svg" alt="Open source icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Audit the Code Yourself</h3>
+          <p class="privacy-desc">Every line of Ditto's code is public on GitHub. Verify that it does exactly what it claims—extract text locally without sending data anywhere. Perfect for researchers who need transparency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <h2 class="section-headline">Coursera's Native Transcript vs Ditto</h2>
+      <div class="comparison-table">
+        <div class="comparison-col cloud">
+          <h3 class="col-header">
+            <span class="col-title">Coursera Transcript</span>
+          </h3>
+          <ul class="col-list">
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Often hidden or disabled.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Difficult to select and copy.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              No bulk export option.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Timestamps clutter the text.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Not optimized for citation.
+            </li>
+          </ul>
+        </div>
+        
+        <div class="comparison-divider">
+          <div class="divider-line"></div>
+          <span class="divider-vs">vs</span>
+          <div class="divider-line"></div>
+        </div>
+        
+        <div class="comparison-col ditto">
+          <h3 class="col-header">
+            <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto Coursera transcript extractor" class="col-logo-img">
+          </h3>
+          <ul class="col-list">
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Fetches VTT directly.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              One-click extraction.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Full lesson, instant copy.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Clean, timestamp-free text.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Built for academic research.
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary cta-comparison">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-headline">Built for Students & Researchers</h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="images/coursera-logo.svg" alt="Coursera video transcript generator icon" class="feature-icon-img">
+          </div>
+          <h3 class="feature-title">Coursera Video Transcript Generator</h3>
+          <p class="feature-desc">Purpose-built to extract VTT caption data from Coursera's video player. Works on any lesson with available captions—including auto-generated and instructor-uploaded subtitles across courses, specializations, and degrees.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="images/click.svg" alt="One-click extraction icon" class="feature-icon-img">
+          </div>
+          <h3 class="feature-title">One-Click Citation Ready</h3>
+          <p class="feature-desc">No settings. No export dialogs. Click the Ditto icon and the full transcript lands in your clipboard—clean text ready for synthesis into your thesis, literature review, or research notes.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="images/clipboard.svg" alt="Works on Coursera Labs icon" class="feature-icon-img">
+          </div>
+          <h3 class="feature-title">Works on Coursera Labs</h3>
+          <p class="feature-desc">Because Ditto runs entirely in your browser, it works seamlessly with Coursera Labs, guided projects, and enterprise Coursera accounts. Extract transcripts from institutional content without IT approvals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources / FAQ Section with LSI Keywords -->
+  <section class="resources" id="resources">
+    <div class="container">
+      <h2 class="section-headline">Coursera Transcript Extraction Guide</h2>
+      <p class="resources-intro">
+        Everything you need to know about using a <strong>Coursera text extractor</strong>, including how to convert Coursera video to text for academic research and why VTT-powered extraction matters for citation accuracy.
+      </p>
+      
+      <div class="faq-grid">
+        <details class="faq-item">
+          <summary class="faq-question">Is there a Coursera transcript downloader?</summary>
+          <div class="faq-answer">
+            <p>Yes, Ditto is the fastest way to download Coursera text directly to your clipboard or notes app. Install the extension, navigate to any Coursera lesson with captions, and click the Ditto icon. The complete <strong>Coursera video transcript generator</strong> extracts clean, timestamp-free text—ready for synthesis into your research papers or thesis.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">How do I convert Coursera video to text?</summary>
+          <div class="faq-answer">
+            <p>Use the Ditto extension to rip the VTT track instantly. Navigate to any Coursera course lesson, click the Ditto icon, and the full transcript is copied to your clipboard. This <strong>Coursera text extractor</strong> gives you clean, citation-ready text—no timestamps, no formatting issues, just the words you need for your notes.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Does Ditto work on Coursera Labs and guided projects?</summary>
+          <div class="faq-answer">
+            <p>Yes. Because Ditto is a <strong>100% local Coursera transcript extractor</strong>, it works on any Coursera content you can view in your browser—including Coursera Labs, guided projects, graded assignment videos, and enterprise accounts. The extension processes everything locally, so your institutional login credentials are never accessed or transmitted.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Why is Ditto better than Coursera's built-in transcript?</summary>
+          <div class="faq-answer">
+            <p>Coursera's transcript sidebar is often hidden, disabled, or difficult to copy from. Ditto's VTT-powered approach fetches the underlying subtitle track directly, ensuring <strong>100% word accuracy</strong> regardless of UI limitations. One click gives you clean, citation-ready text—perfect for the <strong>Coursera video transcript generator</strong> workflow academics need.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Can I use extracted Coursera text for my thesis?</summary>
+          <div class="faq-answer">
+            <p>Absolutely. Ditto extracts verbatim transcript text that's perfect for quotation and citation in academic work. The <strong>Coursera transcript downloader</strong> gives you clean text ready to paste into your research notes, literature synthesis, or any citation manager. Always follow your institution's academic integrity guidelines when citing course materials.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">What is VTT-powered extraction?</summary>
+          <div class="faq-answer">
+            <p>VTT (Web Video Text Tracks) is the underlying subtitle format used by Coursera's video player. Unlike screen-scraping or OCR methods, Ditto reads this source data directly—the exact captions the course creator uploaded. This ensures <strong>100% word accuracy</strong> with no transcription errors, making it the most reliable <strong>Coursera text extractor</strong> available.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Is my Coursera account data safe when using Ditto?</summary>
+          <div class="faq-answer">
+            <p>Your data never leaves your device. Ditto is a local <strong>Coursera transcript extractor</strong> with minimal permissions (activeTab and clipboardWrite only). The entire codebase is open-source on GitHub for anyone to audit. We have zero access to your transcripts, course progress, or account credentials.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Does Ditto work on all Coursera courses?</summary>
+          <div class="faq-answer">
+            <p>Ditto works on any Coursera lesson that has captions available—this includes most courses with auto-generated subtitles and all courses with instructor-uploaded captions. If you can see closed captions in Coursera's player, Ditto can extract the transcript. Works across courses, specializations, professional certificates, and degree programs.</p>
+          </div>
+        </details>
+      </div>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary cta-bottom">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <!-- Creator Section -->
+      <div class="creator-section">
+        <img src="images/jasper-van-de-ree.webp" alt="Jasper van de Ree" class="creator-photo">
+        <p class="creator-text">Hey <span class="wave-emoji">👋</span> I'm <a href="https://www.jaspervanderee.com" target="_blank" rel="noopener" class="creator-link">Jasper</a>, building tools for the sovereign individual. Follow my work on <a href="https://njump.me/npub165w944kqt29hrt90l2ssc0rvmhf0u77dgezskknfnczr7r030v0s2g6kae" target="_blank" rel="noopener" class="creator-link">Nostr</a>.</p>
+      </div>
+      
+      <!-- Footer Grid -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">How it works</h4>
+          <ul class="footer-col-list">
+            <li><a href="/video-transcript-generator" class="footer-col-link"><span class="footer-platform-highlight">Universal Support</span> — All Platforms</a></li>
+            <li><a href="/" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">YouTube</span></a></li>
+            <li><a href="/udemy-notes-extractor" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">Udemy</span></a></li>
+            <li><a href="/rumble-transcript-generator" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">Rumble</span></a></li>
+            <li><a href="/kajabi-transcript-extractor" class="footer-col-link">Extracting Wistia transcripts from <span class="footer-platform-highlight">Kajabi</span></a></li>
+            <li><a href="/teachable-transcript-extractor" class="footer-col-link">How to extract transcripts from <span class="footer-platform-highlight">Teachable</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Compare</h4>
+          <ul class="footer-col-list">
+            <li><a href="/ditto-vs-notegpt" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">NoteGPT</span></a></li>
+            <li><a href="/ditto-vs-youtube-transcript-io" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">YouTube-Transcript.io</span></a></li>
+            <li><a href="/ditto-vs-tactiq" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">Tactiq</span></a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Use Cases</h4>
+          <ul class="footer-col-list">
+            <li><a href="/transcripts-for-students" class="footer-col-link">For <span class="footer-platform-highlight">Students</span></a></li>
+            <li><a href="/transcripts-for-creators" class="footer-col-link">For <span class="footer-platform-highlight">Creators</span></a></li>
+            <li><a href="/transcripts-for-high-agency" class="footer-col-link">For <span class="footer-platform-highlight">High Agency</span></a></li>
+            <li><a href="/transcripts-for-sovereign-individuals" class="footer-col-link">For <span class="footer-platform-highlight">Sovereign Individuals</span></a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-col-list">
+            <li><a href="/privacy" class="footer-col-link">Privacy Promise</a></li>
+            <li>
+              <a href="https://github.com/jaspervanderee/ditto" target="_blank" rel="noopener" class="footer-col-link footer-col-link-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="footer-col-icon">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                View Source
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">More</h4>
+          <ul class="footer-col-list">
+            <li><a href="/" class="footer-col-link">Ditto Home</a></li>
+            <li><a href="https://buoybitcoin.com/" target="_blank" rel="noopener" class="footer-col-link">Buoy Bitcoin</a></li>
+            <li><a href="https://www.breen.studio/" target="_blank" rel="noopener" class="footer-col-link">Studio Breen</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="icons/icon48-dark.png" alt="Ditto transcript generator logo" class="footer-logo">
+          <span class="footer-tagline">Transcript Generator. Privacy First.</span>
+        </div>
+        <p class="footer-copy"><span id="currentYear">2026</span> Ditto. MIT License. Your data belongs to you.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

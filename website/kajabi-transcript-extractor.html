@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Extract transcripts from Wistia videos inside Kajabi courses. Pierces private course portals to unlock transcripts you've already paid for. 100% local, metadata-level accuracy.">
+  <meta name="keywords" content="kajabi transcript extractor, wistia transcript download, kajabi video transcript, wistia to text, kajabi text extractor, wistia transcript generator, kajabi course transcript, wistia metadata extractor">
+  <meta name="author" content="Ditto">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://dittotranscriptgenerator.com/kajabi-transcript-extractor">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Wistia & Kajabi Transcript Extractor | Unlock Your Course Transcripts">
+  <meta property="og:description" content="The only tool that pierces private course portals to unlock the transcripts you've already paid for. Metadata-level accuracy, 100% local.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dittotranscriptgenerator.com/kajabi-transcript-extractor">
+  <meta property="og:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Ditto Transcript Generator">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wistia & Kajabi Transcript Extractor | Unlock Your Course Transcripts">
+  <meta name="twitter:description" content="The only tool that pierces private course portals to unlock the transcripts you've already paid for. Metadata-level accuracy, 100% local.">
+  <meta name="twitter:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  
+  <link rel="icon" type="image/png" href="icons/icon32-bg.png">
+  <title>Wistia & Kajabi Transcript Extractor | Unlock Your Course Transcripts</title>
+  
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="images/ditto-transcript-logo-yellow.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="landing.css" as="style">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="teachable.css">
+  <link rel="stylesheet" href="kajabi.css">
+  
+  <!-- SoftwareApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ditto — Wistia & Kajabi Transcript Extractor",
+    "description": "The privacy-first Wistia and Kajabi video transcript extractor. Pierces private course portals using metadata-level extraction. 100% local processing, zero data harvesting.",
+    "applicationCategory": "BrowserExtension",
+    "operatingSystem": "Chrome, Edge, Brave",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jasper van de Ree",
+      "url": "https://jaspervanderee.com"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://dittotranscriptgenerator.com/kajabi-transcript-extractor",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm",
+    "softwareVersion": "1.0",
+    "permissions": "activeTab, clipboardWrite"
+  }
+  </script>
+  
+  <!-- BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://dittotranscriptgenerator.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Video Transcript Generator",
+        "item": "https://dittotranscriptgenerator.com/video-transcript-generator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Kajabi Transcript Extractor",
+        "item": "https://dittotranscriptgenerator.com/kajabi-transcript-extractor"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I extract transcripts from Wistia videos in Kajabi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Install the Ditto browser extension, navigate to any Kajabi course lesson with a Wistia video, and click the Ditto icon. Ditto fetches the raw JSON-LD metadata transcript and copies it to your clipboard—perfectly formatted for Notion, Obsidian, or any notes app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Ditto work on private Kajabi courses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because Ditto processes everything locally in your browser tab, it works on any Kajabi course you have access to—including gated, private, or membership-only content. If you can see the video, Ditto can extract the transcript."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can't other tools extract Wistia transcripts from Kajabi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most transcript tools try to 'listen' to audio or OCR the screen, which produces poor results on private portals. Ditto fetches the raw JSON-LD metadata embedded in the Wistia player, giving you 100% accurate transcripts without guessing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export Kajabi transcripts to Markdown?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ditto copies clean, formatted text to your clipboard with one click. Paste directly into Obsidian, Notion, or any Markdown editor. No conversion needed—it's already formatted for your note-taking workflow."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b701d444-20ee-4461-b605-13c0e882cefe"></script>
+</head>
+<body>
+  <!-- Scanline Overlay for Retrowave Effect -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-floor"></div>
+      <div class="sun"></div>
+    </div>
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/video-transcript-generator">Video Transcript Generator</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Kajabi</span>
+    </nav>
+    
+    <div class="container hero-content">
+      <a href="/">
+        <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto - Privacy-First Transcript Generator" class="hero-logo">
+      </a>
+      
+      <!-- H1 - SEO headline (subtle) -->
+      <h1 class="hero-seo-headline">Wistia & Kajabi Transcript Extractor</h1>
+      
+      <!-- H2 - Visual headline (primary) -->
+      <h2 class="hero-visual-headline">Unlock the transcripts you've already paid for.</h2>
+      
+      <!-- Sovereign Solution Paragraph -->
+      <p class="sovereign-solution">
+        You spent thousands on a course, but you're still stuck manually typing notes. Most extractors can't see behind the Kajabi login wall or "read" the Wistia player. <strong>Ditto runs locally in your browser</strong>—it doesn't care if the course is private, gated, or hidden. If you can see the video, Ditto can rip the metadata transcript instantly.
+      </p>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary">
+        Add to Browser — It's Free
+      </a>
+      <span class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="badge-icon">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+        </svg>
+        Works on Private Kajabi Courses & Wistia-Hosted Videos
+      </span>
+
+      <!-- 3-Step Process Guide -->
+      <div class="process-steps">
+        <div class="step step-1">
+          <div class="step-content">
+            <span class="step-number">1:</span>
+            <span class="step-text">Download Ditto</span>
+          </div>
+          <img src="images/arrow.svg" alt="" class="step-arrow" aria-hidden="true">
+        </div>
+        
+        <div class="step step-2">
+          <div class="step-content">
+            <span class="step-number">2:</span>
+            <span class="step-text">Open your Kajabi course lesson</span>
+          </div>
+        </div>
+        
+        <div class="step step-3">
+          <div class="step-content">
+            <span class="step-number">3:</span>
+            <span class="step-text">Click the Ditto icon to rip the transcript to your clipboard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghost UI Animation Demo -->
+      <div class="visual-guide kajabi-theme">
+        <div class="ghost-browser">
+          <!-- Window Chrome -->
+          <div class="window-chrome">
+            <div class="traffic-lights">
+              <span class="light light-red"></span>
+              <span class="light light-yellow"></span>
+              <span class="light light-green"></span>
+            </div>
+            <div class="extension-area">
+              <div class="puzzle-icon" aria-label="Extensions">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20.5 11H19V7C19 5.9 18.1 5 17 5H13V3.5C13 2.12 11.88 1 10.5 1C9.12 1 8 2.12 8 3.5V5H4C2.9 5 2 5.9 2 7V10.8H3.5C5 10.8 6.2 12 6.2 13.5C6.2 15 5 16.2 3.5 16.2H2V20C2 21.1 2.9 22 4 22H7.8V20.5C7.8 19 9 17.8 10.5 17.8C12 17.8 13.2 19 13.2 20.5V22H17C18.1 22 19 21.1 19 20V16H20.5C21.88 16 23 14.88 23 13.5C23 12.12 21.88 11 20.5 11Z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kajabi Video Mockup -->
+          <div class="video-player">
+            <div class="video-area">
+              <div class="play-button">
+                <img src="images/kajabi-transcript-generator-logo.svg" alt="Kajabi">
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-played"></div>
+              <div class="progress-scrubber"></div>
+            </div>
+          </div>
+
+          <!-- Extension Dropdown -->
+          <div class="extension-dropdown">
+            <div class="dropdown-item ditto-item">
+              <img src="icons/icon32-dark.png" alt="" class="ext-icon-img">
+              <span class="ext-name">Ditto</span>
+              <div class="pin-icon" aria-label="Pin extension">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M16 9V4H17C17.55 4 18 3.55 18 3C18 2.45 17.55 2 17 2H7C6.45 2 6 2.45 6 3C6 3.55 6.45 4 7 4H8V9C8 10.66 6.66 12 5 12V14H10.97V21L11.97 22L12.97 21V14H19V12C17.34 12 16 10.66 16 9Z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+            <div class="dropdown-item faded">
+              <div class="ext-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="ext-name">Other Extension</span>
+              <span class="pin-placeholder">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Cursor -->
+        <div class="cursor"></div>
+      </div>
+
+      <!-- Platform Badge -->
+      <div class="compatibility-inline">
+        <div class="compatibility-logos">
+          <div class="logo-track">
+            <img src="images/kajabi-logo.svg" alt="Kajabi transcript extractor" class="compat-logo compat-logo-active">
+            <img src="images/youtube-logo.svg" alt="YouTube compatible" class="compat-logo">
+            <img src="images/rumble-logo.svg" alt="Rumble compatible" class="compat-logo">
+            <img src="images/coursera-logo.svg" alt="Coursera compatible" class="compat-logo">
+            <img src="images/teachable-logo.svg" alt="Teachable compatible" class="compat-logo">
+            <img src="images/udemy-logo.svg" alt="Udemy compatible" class="compat-logo">
+            <!-- Duplicates for mobile scroll -->
+            <img src="images/kajabi-logo.svg" alt="" class="compat-logo compat-logo-dup compat-logo-active" aria-hidden="true">
+            <img src="images/youtube-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/rumble-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/coursera-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/teachable-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/udemy-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+          </div>
+        </div>
+        <p class="compatibility-tagline">Also works with YouTube, Coursera, Teachable, Udemy, and 100+ other platforms.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Privacy Trust Section -->
+  <section class="privacy-first" id="privacy">
+    <div class="container">
+      <h2 class="section-headline">Metadata-Level Accuracy</h2>
+      <p class="section-subline">Other tools try to "listen" or OCR the screen (poorly). Ditto fetches the raw JSON-LD metadata for 100% accuracy.</p>
+      
+      <div class="privacy-grid">
+        <div class="privacy-card privacy-trust-highlight">
+          <img src="images/ditto-private.svg" alt="Local processing icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Pierces Private Portals</h3>
+          <p class="privacy-desc">Ditto runs entirely in your browser tab. It doesn't need to "see" past the Kajabi login wall—<strong>you already did that</strong>. If the video is playing on your screen, Ditto extracts the embedded transcript metadata. No server, no API, no workaround.</p>
+        </div>
+        
+        <div class="privacy-card">
+          <img src="images/ditto-secure.svg" alt="JSON-LD metadata extraction icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Raw JSON-LD Extraction</h3>
+          <p class="privacy-desc">Wistia embeds transcript data as structured JSON-LD metadata in the player. Ditto fetches this raw data directly—no audio transcription, no OCR, no guessing. You get the exact text the course creator uploaded.</p>
+        </div>
+        
+        <div class="privacy-card">
+          <img src="images/ditto-open-source.svg" alt="Open source icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Audit the Code Yourself</h3>
+          <p class="privacy-desc">Every line of Ditto's code is public on GitHub. Verify that it does exactly what it claims—extract transcript metadata locally without sending data anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <h2 class="section-headline">Other Extractors vs Ditto</h2>
+      <div class="comparison-table">
+        <div class="comparison-col cloud">
+          <h3 class="col-header">
+            <span class="col-title">Generic Tools</span>
+          </h3>
+          <ul class="col-list">
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Can't access private Kajabi courses.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Rely on audio transcription (slow, inaccurate).
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              OCR screen capture (unreliable).
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Require cloud processing.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Output needs cleanup for notes.
+            </li>
+          </ul>
+        </div>
+        
+        <div class="comparison-divider">
+          <div class="divider-line"></div>
+          <span class="divider-vs">vs</span>
+          <div class="divider-line"></div>
+        </div>
+        
+        <div class="comparison-col ditto">
+          <h3 class="col-header">
+            <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto Kajabi transcript extractor" class="col-logo-img">
+          </h3>
+          <ul class="col-list">
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Works on any course you can view.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Fetches raw metadata (100% accurate).
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Instant extraction, no waiting.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              100% local—your data stays yours.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Clean clipboard, ready for Notion/Obsidian.
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary cta-comparison">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-headline">Built for Power Note-Takers</h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="images/kajabi-logo.svg" alt="Kajabi transcript extractor icon" class="feature-icon-img">
+          </div>
+          <h3 class="feature-title">Wistia + Kajabi Native</h3>
+          <p class="feature-desc">Purpose-built to extract transcript metadata from Wistia's player—the video host most Kajabi courses use. Works on any lesson with embedded captions, regardless of portal privacy settings.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="images/click.svg" alt="One-click to Markdown icon" class="feature-icon-img">
+          </div>
+          <h3 class="feature-title">One-Click to Clean Clipboard</h3>
+          <p class="feature-desc">No settings. No export dialogs. Click the Ditto icon and the full transcript lands in your clipboard—clean text, ready to paste directly into Obsidian, Notion, Roam, or any Markdown-based notes system.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="images/clipboard.svg" alt="Premium course compatible icon" class="feature-icon-img">
+          </div>
+          <h3 class="feature-title">Premium Course Compatible</h3>
+          <p class="feature-desc">You paid thousands for that course. Ditto helps you actually use it. Extract transcripts from high-ticket programs, coaching portals, and membership sites—any Kajabi course you have legitimate access to.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources / FAQ Section with LSI Keywords -->
+  <section class="resources" id="resources">
+    <div class="container">
+      <h2 class="section-headline">Kajabi Transcript Extraction Guide</h2>
+      <p class="resources-intro">
+        Everything you need to know about extracting <strong>Wistia transcripts from Kajabi</strong> courses, including how metadata extraction works and why it matters for your study workflow.
+      </p>
+      
+      <div class="faq-grid">
+        <details class="faq-item">
+          <summary class="faq-question">How do I extract transcripts from Wistia videos in Kajabi?</summary>
+          <div class="faq-answer">
+            <p>Install the Ditto <strong>Kajabi transcript extractor</strong> extension from the Chrome Web Store. Navigate to any Kajabi course lesson with a Wistia video, then click the Ditto icon in your browser toolbar. Ditto fetches the raw JSON-LD metadata transcript and copies it to your clipboard—ready to paste into Obsidian, Notion, or any notes app.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Does Ditto work on private or gated Kajabi courses?</summary>
+          <div class="faq-answer">
+            <p>Yes. Because Ditto is a <strong>100% local Wistia transcript extractor</strong>, it works on any Kajabi course you can view in your browser—including private courses, membership sites, and gated content. The extension processes everything locally in your browser tab, so it doesn't need to bypass any login. If you can see the video, Ditto can extract the transcript.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Why can't other tools extract Wistia transcripts from Kajabi?</summary>
+          <div class="faq-answer">
+            <p>Most transcript tools operate at the wrong layer. They try to transcribe audio (slow, inaccurate) or OCR the screen (unreliable). Ditto works at the <strong>metadata level</strong>—fetching the raw JSON-LD transcript data that Wistia embeds in the player. This gives you 100% accuracy because you're getting the exact text the course creator uploaded.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Can I paste Kajabi transcripts directly into Obsidian or Notion?</summary>
+          <div class="faq-answer">
+            <p>Absolutely. Ditto copies clean, formatted text to your clipboard with one click. Paste directly into Obsidian, Notion, Roam, Bear, or any Markdown-compatible notes app. The output is already formatted for your <strong>Kajabi course transcript</strong> workflow—no cleanup required.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">What's the difference between metadata extraction and audio transcription?</summary>
+          <div class="faq-answer">
+            <p>Audio transcription "listens" to the video and converts speech to text—a process that introduces errors, especially with accents, technical terms, or background noise. <strong>Metadata extraction</strong> fetches the actual transcript file embedded in the Wistia player's JSON-LD data. It's the same text the course creator uploaded, with 100% accuracy.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Does Ditto work on all Kajabi courses?</summary>
+          <div class="faq-answer">
+            <p>Ditto works on any Kajabi course that uses Wistia for video hosting (most do) and has caption/transcript data available. If the course creator uploaded subtitles or the video has auto-generated captions, Ditto can extract them. The <strong>Wistia to text</strong> extraction happens instantly, regardless of video length.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Is my Kajabi course data safe when using Ditto?</summary>
+          <div class="faq-answer">
+            <p>Your data never leaves your device. Ditto is a local <strong>Kajabi text extractor</strong> with minimal permissions (activeTab and clipboardWrite only). The entire codebase is open-source on GitHub for anyone to audit. We have zero access to your transcripts, course content, or login credentials.</p>
+          </div>
+        </details>
+        
+        <details class="faq-item">
+          <summary class="faq-question">Can I use extracted transcripts with AI tools for studying?</summary>
+          <div class="faq-answer">
+            <p>Yes. The <strong>Wistia transcript generator</strong> copies clean text to your clipboard. Paste it directly into ChatGPT, Claude, or any AI assistant to summarize lessons, create flashcards, extract key concepts, or generate study questions from your high-ticket course material.</p>
+          </div>
+        </details>
+      </div>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary cta-bottom">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <!-- Creator Section -->
+      <div class="creator-section">
+        <img src="images/jasper-van-de-ree.webp" alt="Jasper van de Ree" class="creator-photo">
+        <p class="creator-text">Hey <span class="wave-emoji">👋</span> I'm <a href="https://www.jaspervanderee.com" target="_blank" rel="noopener" class="creator-link">Jasper</a>, building tools for the sovereign individual. Follow my work on <a href="https://njump.me/npub165w944kqt29hrt90l2ssc0rvmhf0u77dgezskknfnczr7r030v0s2g6kae" target="_blank" rel="noopener" class="creator-link">Nostr</a>.</p>
+      </div>
+      
+      <!-- Footer Grid -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">How it works</h4>
+          <ul class="footer-col-list">
+            <li><a href="/video-transcript-generator" class="footer-col-link"><span class="footer-platform-highlight">Universal Support</span> — All Platforms</a></li>
+            <li><a href="/" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">YouTube</span></a></li>
+            <li><a href="/udemy-notes-extractor" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">Udemy</span></a></li>
+            <li><a href="/rumble-transcript-generator" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">Rumble</span></a></li>
+            <li><a href="/coursera-transcript-extractor" class="footer-col-link">How to extract transcripts from <span class="footer-platform-highlight">Coursera</span></a></li>
+            <li><a href="/teachable-transcript-extractor" class="footer-col-link">How to extract transcripts from <span class="footer-platform-highlight">Teachable</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Compare</h4>
+          <ul class="footer-col-list">
+            <li><a href="/ditto-vs-notegpt" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">NoteGPT</span></a></li>
+            <li><a href="/ditto-vs-youtube-transcript-io" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">YouTube-Transcript.io</span></a></li>
+            <li><a href="/ditto-vs-tactiq" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">Tactiq</span></a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Use Cases</h4>
+          <ul class="footer-col-list">
+            <li><a href="/transcripts-for-students" class="footer-col-link">For <span class="footer-platform-highlight">Students</span></a></li>
+            <li><a href="/transcripts-for-creators" class="footer-col-link">For <span class="footer-platform-highlight">Creators</span></a></li>
+            <li><a href="/transcripts-for-high-agency" class="footer-col-link">For <span class="footer-platform-highlight">High Agency</span></a></li>
+            <li><a href="/transcripts-for-sovereign-individuals" class="footer-col-link">For <span class="footer-platform-highlight">Sovereign Individuals</span></a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-col-list">
+            <li><a href="/privacy" class="footer-col-link">Privacy Promise</a></li>
+            <li>
+              <a href="https://github.com/jaspervanderee/ditto" target="_blank" rel="noopener" class="footer-col-link footer-col-link-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="footer-col-icon">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                View Source
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">More</h4>
+          <ul class="footer-col-list">
+            <li><a href="/" class="footer-col-link">Ditto Home</a></li>
+            <li><a href="https://buoybitcoin.com/" target="_blank" rel="noopener" class="footer-col-link">Buoy Bitcoin</a></li>
+            <li><a href="https://www.breen.studio/" target="_blank" rel="noopener" class="footer-col-link">Studio Breen</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="icons/icon48-dark.png" alt="Ditto transcript generator logo" class="footer-logo">
+          <span class="footer-tagline">Wistia & Kajabi Transcript Extractor. Privacy First.</span>
+        </div>
+        <p class="footer-copy"><span id="currentYear">2026</span> Ditto. MIT License. Your data belongs to you.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="The privacy-first YouTube video transcript extractor. 100% local processing, zero data harvesting. Instantly rip text from YouTube, Circle, Teachable, and Kajabi.">
+  <meta name="keywords"
+    content="YouTube transcript generator, youtube to text, video transcript generator, YouTube video transcript generator, YouTube transcript extractor, transcript generator, tube ripper, text extractor, transcript extractor, caption generator, yt transcript">
+  <meta name="author" content="Ditto">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://dittotranscriptgenerator.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ditto — YouTube Transcript Generator">
+  <meta property="og:description"
+    content="The privacy-first YouTube video transcript extractor. 100% local. Zero data tax.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dittotranscriptgenerator.com/">
+  <meta property="og:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Ditto Transcript Generator">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ditto — YouTube Transcript Generator">
+  <meta name="twitter:description"
+    content="The privacy-first YouTube video transcript extractor. 100% local. Zero data tax.">
+  <meta name="twitter:image"
+    content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+
+  <link rel="icon" type="image/png" href="icons/icon32-bg.png">
+  <title>Ditto — YouTube Transcript Generator | Privacy-First Video Text Extractor</title>
+
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="images/ditto-transcript-logo-yellow.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="landing.css" as="style">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="hub.css">
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Ditto's local transcript extraction work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When you click Ditto, it reads the video's existing caption track directly from the page DOM. This data is already loaded in your browser—Ditto simply extracts and formats it. Nothing leaves your device. No server requests. No API calls. Pure client-side processing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Ditto really free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Ditto is MIT-licensed open-source software. There are no premium tiers, no paywalls, no free trials. The V4V model means you can optionally support development via Lightning, but the tool is fully functional without payment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What video platforms does Ditto support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ditto is built to identify transcript elements on most major platforms. While we optimize for YouTube, Udemy, and Coursera, the tool's heuristic engine is designed to find hidden text on almost any platform with a native video player."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should I trust the Ditto browser extension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every line of code is public on GitHub. The extension requests only two permissions: activeTab (to read the current page when you click) and clipboardWrite (to copy the transcript). No background data collection. No analytics. Audit it yourself."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best YouTube transcript generator for privacy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ditto is the only 100% local, no-account transcript extractor built for the sovereign web. Unlike cloud-based tools, Ditto processes everything in your browser with zero data leaving your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I extract transcripts from Teachable, Kajabi, or Circle.so?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ditto's universal heuristic engine identifies text elements on most gated course platforms automatically. Simply navigate to any video with captions and click the Ditto icon to extract the transcript."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export YouTube transcripts directly to Markdown or Notion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Ditto copies clean text to your clipboard, perfectly formatted for instant pasting into Notion, Obsidian, or any Markdown editor. No reformatting required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Ditto different from AI-wrapper tools like NoteGPT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unlike NoteGPT, Ditto does not require a login, has no paywalls, and never sends your data to a remote server for processing. It's a pure client-side utility that respects your privacy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert YouTube to text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To convert YouTube to text, install the Ditto extension, navigate to any YouTube video with captions, and click the Ditto icon. The transcript is instantly extracted and copied to your clipboard—no account needed, no data sent to servers."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- SoftwareApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ditto — YouTube Transcript Generator",
+    "description": "The privacy-first YouTube to text converter and video transcript extractor. 100% local processing, zero data harvesting. Instantly rip text from YouTube, Circle, Teachable, and Kajabi.",
+    "applicationCategory": "BrowserExtension",
+    "operatingSystem": "Chrome, Edge, Brave",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jasper van de Ree",
+      "url": "https://jaspervanderee.com"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://dittotranscriptgenerator.com",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm",
+    "softwareVersion": "1.0",
+    "permissions": "activeTab, clipboardWrite"
+  }
+  </script>
+
+  <!-- BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://dittotranscriptgenerator.com"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Organization Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Ditto",
+    "url": "https://dittotranscriptgenerator.com",
+    "logo": "https://dittotranscriptgenerator.com/images/ditto-transcript-logo-yellow.svg",
+    "founder": {
+      "@type": "Person",
+      "name": "Jasper van de Ree",
+      "url": "https://jaspervanderee.com"
+    },
+    "sameAs": [
+      "https://jaspervanderee.com",
+      "https://njump.me/npub165w944kqt29hrt90l2ssc0rvmhf0u77dgezskknfnczr7r030v0s2g6kae",
+      "https://github.com/jaspervanderee/ditto"
+    ]
+  }
+  </script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b701d444-20ee-4461-b605-13c0e882cefe"></script>
+</head>
+
+<body>
+  <!-- Scanline Overlay for Retrowave Effect -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-floor"></div>
+      <div class="sun"></div>
+    </div>
+
+    <div class="container hero-content">
+      <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto - Privacy-First YouTube Transcript Generator"
+        class="hero-logo">
+
+      <h1 class="hero-headline">Privacy-First YouTube Transcript Generator</h1>
+      <h2 class="hero-tagline">Extract text from any video instantly—100% local, no login, and free forever.</h2>
+      <p class="hero-subline">Stop pasting URLs into cloud tools. Ditto is an open-source video transcript generator and
+        tube ripper that runs in your browser. Convert YouTube to clean, paragraph-formatted text instantly—no
+        timestamps, no noise, and zero data tax.</p>
+
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank"
+        rel="noopener" class="cta-primary">
+        Add to Browser — It's Free
+      </a>
+      <span class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="badge-icon">
+          <path
+            d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+        </svg>
+        No Login Required
+      </span>
+
+      <!-- 3-Step Process Guide -->
+      <div class="process-steps">
+        <div class="step step-1">
+          <div class="step-content">
+            <span class="step-number">1:</span>
+            <span class="step-text">Download Ditto</span>
+          </div>
+          <!-- Hand-drawn curved arrow pointing up-right toward CTA -->
+          <img src="images/arrow.svg" alt="" class="step-arrow" aria-hidden="true">
+        </div>
+
+        <div class="step step-2">
+          <div class="step-content">
+            <span class="step-number">2:</span>
+            <span class="step-text">Pin it to your extension bar</span>
+          </div>
+        </div>
+
+        <div class="step step-3">
+          <div class="step-content">
+            <span class="step-number">3:</span>
+            <span class="step-text">Click the Ditto logo and you've just copied the transcript!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghost UI Animation Demo -->
+      <div class="visual-guide">
+        <div class="ghost-browser">
+          <!-- Window Chrome -->
+          <div class="window-chrome">
+            <div class="traffic-lights">
+              <span class="light light-red"></span>
+              <span class="light light-yellow"></span>
+              <span class="light light-green"></span>
+            </div>
+            <div class="extension-area">
+              <div class="puzzle-icon" aria-label="Extensions">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20.5 11H19V7C19 5.9 18.1 5 17 5H13V3.5C13 2.12 11.88 1 10.5 1C9.12 1 8 2.12 8 3.5V5H4C2.9 5 2 5.9 2 7V10.8H3.5C5 10.8 6.2 12 6.2 13.5C6.2 15 5 16.2 3.5 16.2H2V20C2 21.1 2.9 22 4 22H7.8V20.5C7.8 19 9 17.8 10.5 17.8C12 17.8 13.2 19 13.2 20.5V22H17C18.1 22 19 21.1 19 20V16H20.5C21.88 16 23 14.88 23 13.5C23 12.12 21.88 11 20.5 11Z"
+                    fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- YouTube Video Mockup -->
+          <div class="video-player">
+            <div class="video-area">
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-played"></div>
+              <div class="progress-scrubber"></div>
+            </div>
+          </div>
+
+          <!-- Extension Dropdown -->
+          <div class="extension-dropdown">
+            <div class="dropdown-item ditto-item">
+              <img src="icons/icon32-dark.png" alt="" class="ext-icon-img">
+              <span class="ext-name">Ditto</span>
+              <div class="pin-icon" aria-label="Pin extension">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M16 9V4H17C17.55 4 18 3.55 18 3C18 2.45 17.55 2 17 2H7C6.45 2 6 2.45 6 3C6 3.55 6.45 4 7 4H8V9C8 10.66 6.66 12 5 12V14H10.97V21L11.97 22L12.97 21V14H19V12C17.34 12 16 10.66 16 9Z"
+                    fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+            <div class="dropdown-item faded">
+              <div class="ext-icon-svg">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z"
+                    fill="currentColor" />
+                </svg>
+              </div>
+              <span class="ext-name">Other Extension</span>
+              <span class="pin-placeholder">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Cursor -->
+        <div class="cursor"></div>
+      </div>
+
+      <!-- Compatibility Banner -->
+      <div class="compatibility-inline">
+        <div class="compatibility-logos">
+          <div class="logo-track">
+            <img src="images/youtube-logo.svg" alt="YouTube transcript generator compatible" class="compat-logo">
+            <img src="images/vimeo-logo.svg" alt="Vimeo transcript generator compatible" class="compat-logo">
+            <img src="images/rumble-logo.svg" alt="Rumble transcript generator compatible" class="compat-logo">
+            <img src="images/coursera-logo.svg" alt="Coursera transcript extractor compatible" class="compat-logo">
+            <img src="images/udemy-logo.svg" alt="Udemy transcript generator compatible" class="compat-logo">
+            <img src="images/teachable-logo.svg" alt="Teachable transcript extractor compatible" class="compat-logo">
+            <img src="images/kajabi-logo.svg" alt="Kajabi transcript generator compatible" class="compat-logo">
+            <!-- Duplicate for infinite scroll on mobile -->
+            <img src="images/youtube-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/vimeo-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/rumble-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/coursera-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/udemy-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/teachable-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/kajabi-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+          </div>
+        </div>
+        <p class="compatibility-tagline">Rips text from 100+ platforms including gated courses and private communities.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Comparison Section -->
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <h2 class="section-headline">Cloud-Based Transcript Tools vs Ditto</h2>
+      <div class="comparison-table">
+        <div class="comparison-col cloud">
+          <h3 class="col-header">
+            <img src="images/cloud.svg" alt="Cloud-based transcript tools" class="col-icon-img">
+            <span class="col-title">Cloud Converters</span>
+          </h3>
+          <ul class="col-list">
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Harvests your data.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Server-side processing.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Account required.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Closed source.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Paywall.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Copy URL, paste, wait.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Messy timestamps.
+            </li>
+            <li class="col-item bad">
+              <img src="images/cross.svg" alt="Feature missing" class="item-icon">
+              Raw text dump.
+            </li>
+          </ul>
+        </div>
+
+        <div class="comparison-divider">
+          <div class="divider-line"></div>
+          <span class="divider-vs">vs</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="comparison-col ditto">
+          <h3 class="col-header">
+            <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto local transcript generator"
+              class="col-logo-img">
+          </h3>
+          <ul class="col-list">
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Your data stays yours.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              100% local, No servers.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              No signup.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Open source.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Unlimited free use.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              One-click extraction.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              No timestamps.
+            </li>
+            <li class="col-item good">
+              <img src="images/checkmark.svg" alt="Feature included" class="item-icon">
+              Smart paragraph formatting.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank"
+        rel="noopener" class="cta-primary cta-comparison">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Platform Support Section -->
+  <section class="features" id="platforms">
+    <div class="container">
+      <h2 class="section-headline">Works on All Major Platforms</h2>
+      <p class="section-subline">Extract transcripts from the platforms you already use—no extra subscriptions required.
+      </p>
+
+      <div class="platform-grid">
+        <!-- YouTube -->
+        <div class="platform-card">
+          <img src="images/youtube-transcript-generator-logo.svg" alt="YouTube transcript generator"
+            class="platform-logo">
+          <h3 class="platform-title">YouTube</h3>
+          <p class="platform-desc">Extract transcripts from any YouTube video with captions. Works on educational
+            content, tutorials, podcasts, and more.</p>
+          <a href="/video-transcript-generator" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Vimeo -->
+        <div class="platform-card">
+          <img src="images/vimeo-transcript-generator-logo.svg" alt="Vimeo transcript generator" class="platform-logo">
+          <h3 class="platform-title">Vimeo</h3>
+          <p class="platform-desc">Extract transcripts from Vimeo videos with subtitles. Works on public videos,
+            embedded players, and Vimeo-hosted course content.</p>
+          <a href="/vimeo-transcript-generator" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Rumble -->
+        <div class="platform-card">
+          <img src="images/rumble-transcript-generator-logo.svg" alt="Rumble transcript generator"
+            class="platform-logo">
+          <h3 class="platform-title">Rumble</h3>
+          <p class="platform-desc">Rip transcripts from Rumble videos with full caption support. Perfect for alternative
+            media and uncensored content.</p>
+          <a href="/rumble-transcript-generator" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Udemy -->
+        <div class="platform-card">
+          <img src="images/udemy-transcript-generator-logo.svg" alt="Udemy transcript extractor" class="platform-logo">
+          <h3 class="platform-title">Udemy</h3>
+          <p class="platform-desc">Extract transcripts from any Udemy course you've enrolled in. Works with Udemy
+            Business and personal accounts alike.</p>
+          <a href="/udemy-notes-extractor" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Coursera -->
+        <div class="platform-card">
+          <img src="images/coursera-transcript-generator-logo.svg" alt="Coursera transcript extractor"
+            class="platform-logo">
+          <h3 class="platform-title">Coursera</h3>
+          <p class="platform-desc">Perfect for students taking Coursera specializations. Rip VTT tracks with 100%
+            accuracy for academic citation.</p>
+          <a href="/coursera-transcript-extractor" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Teachable -->
+        <div class="platform-card">
+          <img src="images/teachable-transcript-generator-logo.svg" alt="Teachable transcript extractor"
+            class="platform-logo">
+          <h3 class="platform-title">Teachable</h3>
+          <p class="platform-desc">Extract transcripts from Teachable courses you've purchased. Works on gated content
+            behind login walls.</p>
+          <a href="/teachable-transcript-extractor" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Kajabi -->
+        <div class="platform-card">
+          <img src="images/kajabi-transcript-generator-logo.svg" alt="Kajabi transcript extractor"
+            class="platform-logo">
+          <h3 class="platform-title">Kajabi</h3>
+          <p class="platform-desc">Rip Wistia-hosted transcripts from Kajabi courses. Access the knowledge from premium
+            coaching programs.</p>
+          <a href="/kajabi-transcript-extractor" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy-First Section -->
+  <section class="privacy-first" id="privacy-first">
+    <div class="container">
+      <p class="privacy-origin">🇳🇱 Founded in Holland. We respect your privacy.</p>
+      <h2 class="section-headline">Built for Privacy</h2>
+
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <img src="images/ditto-private.svg" alt="Ditto local-only data processing icon" class="privacy-icon-img">
+          <h3 class="privacy-title">No access to your data</h3>
+          <p class="privacy-desc">No servers. No uploads. Ditto rips and formats transcripts entirely within your local
+            browser session. We have zero access to your transcripts, your watch history, or your learning habits.</p>
+        </div>
+
+        <div class="privacy-card">
+          <img src="images/ditto-secure.svg" alt="Privacy and security verification icon" class="privacy-icon-img">
+          <h3 class="privacy-title">100% private and secure</h3>
+          <p class="privacy-desc">We don't want your email, your name, or your credit card. Your identity remains your
+            own.</p>
+        </div>
+
+        <div class="privacy-card">
+          <img src="images/ditto-open-source.svg" alt="Open source code verification icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Open Source</h3>
+          <p class="privacy-desc">Don't trust, verify. Every line of Ditto's code is public on GitHub for anyone to
+            audit, ensuring the tool does exactly what it says and nothing more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formatting Advantage Section -->
+  <section class="engine-section formatting-section" id="formatting">
+    <div class="container">
+      <h2 class="section-headline">The Formatting Advantage</h2>
+      <p class="section-subline">Most transcript tools dump a "Wall of Noise"—messy timecodes (00:15) and broken
+        sentences that confuse AI and are impossible to read. Ditto intelligently strips timestamps and reconstructs
+        paragraphs for instant readability.</p>
+
+      <!-- Before/After Split View -->
+      <div class="split-view">
+        <div class="split-panel split-before">
+          <div class="split-content terminal-style">
+            <code>00:00:12 so today we're going to</code>
+            <code>00:00:14 talk about why privacy</code>
+            <code>00:00:17 matters and how you can</code>
+            <code>00:00:19 actually protect yourself</code>
+            <code>00:00:22 online so let's dive</code>
+            <code>00:00:24 right into it the first</code>
+            <code>00:00:27 thing you need to know is</code>
+          </div>
+        </div>
+        <div class="split-divider">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="split-arrow">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+        <div class="split-panel split-after">
+          <div class="split-content clean-style">
+            <p>Today we're going to talk about why privacy matters and how you can actually protect yourself online.</p>
+            <p>Let's dive right into it. The first thing you need to know is...</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank"
+        rel="noopener" class="cta-primary cta-comparison">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Social Proof Section -->
+  <section class="social-proof" id="trust">
+    <div class="container">
+      <h2 class="section-headline">Loved by Real Users</h2>
+      <p class="section-subline social-proof-sub">See what people are saying on the Chrome Web Store.</p>
+
+      <div class="testimonials">
+        <!-- Review 1: Razoldon (newest) -->
+        <a href="https://chromewebstore.google.com/reviews/c0c7e5bc-4e82-4650-99ee-2b40bac89bfa" target="_blank"
+          rel="noopener" class="testimonial-card" aria-label="Razoldon's Chrome Web Store review">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <p class="testimonial-text">"Works perfectly, thanks for making this!"</p>
+          <footer class="testimonial-footer">
+            <img src="images/razoldon.jpg" alt="Razoldon" class="testimonial-avatar">
+            <div class="testimonial-meta">
+              <cite class="testimonial-name">Razoldon</cite>
+              <span class="testimonial-date">Jul 17, 2026</span>
+            </div>
+          </footer>
+          <div class="testimonial-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="badge-chrome-icon">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+            <span>Chrome Web Store Review</span>
+          </div>
+        </a>
+
+        <!-- Review 2: hezediel -->
+        <a href="https://chromewebstore.google.com/reviews/179775de-675b-4d6b-8d0d-5f222ea2d469" target="_blank"
+          rel="noopener" class="testimonial-card" aria-label="hezediel's Chrome Web Store review">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <p class="testimonial-text">"Great extension, easy and powerful."</p>
+          <footer class="testimonial-footer">
+            <img src="images/hezediel.jpg" alt="hezediel" class="testimonial-avatar">
+            <div class="testimonial-meta">
+              <cite class="testimonial-name">hezediel</cite>
+              <span class="testimonial-date">May 15, 2026</span>
+            </div>
+          </footer>
+          <div class="testimonial-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="badge-chrome-icon">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+            <span>Chrome Web Store Review</span>
+          </div>
+        </a>
+
+        <!-- Review 3: sylvia m -->
+        <a href="https://chromewebstore.google.com/reviews/e8de9ba6-544b-4134-a373-92048e98a12c" target="_blank"
+          rel="noopener" class="testimonial-card" aria-label="sylvia m's Chrome Web Store review">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <p class="testimonial-text">"Nice, makes getting a clean transcript much easier. I can see using this quite a
+            lot, allowing me to avoid WATCHING videos and instead reading transcripts."</p>
+          <footer class="testimonial-footer">
+            <img src="images/silvia.jpg" alt="sylvia m" class="testimonial-avatar">
+            <div class="testimonial-meta">
+              <cite class="testimonial-name">sylvia m</cite>
+              <span class="testimonial-date">Feb 6, 2026</span>
+            </div>
+          </footer>
+          <div class="testimonial-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="badge-chrome-icon">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+            <span>Chrome Web Store Review</span>
+          </div>
+        </a>
+
+        <!-- Review 4: Mr Shits -->
+        <a href="https://chromewebstore.google.com/reviews/6de039cc-f9ea-46aa-b5d0-7de3c74d9af3" target="_blank"
+          rel="noopener" class="testimonial-card" aria-label="Mr Shits' Chrome Web Store review">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <p class="testimonial-text">"Works a charm, I ran it on Linux Mint with Chrome Browser, just make sure you
+            have Y‑‑Tube open when you run the extension else you'll see 'Can't run here'. Awesome, Well done to devs!"
+          </p>
+          <footer class="testimonial-footer">
+            <img src="images/mrshits.jpg" alt="Mr Shits" class="testimonial-avatar">
+            <div class="testimonial-meta">
+              <cite class="testimonial-name">Mr Shits</cite>
+              <span class="testimonial-date">Feb 6, 2026</span>
+            </div>
+          </footer>
+          <div class="testimonial-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="badge-chrome-icon">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+            <span>Chrome Web Store Review</span>
+          </div>
+        </a>
+
+        <!-- Leave a Review CTA -->
+        <div class="testimonial-card review-collector-card">
+          <div class="review-collector-inner">
+            <div class="review-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              </svg>
+            </div>
+            <p class="review-collector-text">Your review could be here next.<br>Help others discover Ditto.</p>
+            <a href="https://chromewebstore.google.com/detail/Ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank"
+              rel="noopener" class="review-btn">
+              Leave a Review
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nostr-follow">
+        <p class="follow-label">Follow the build on Nostr:</p>
+        <a href="https://njump.me/npub165w944kqt29hrt90l2ssc0rvmhf0u77dgezskknfnczr7r030v0s2g6kae" target="_blank"
+          rel="noopener">
+          <code class="npub">npub1abc123...xyz789</code>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2 class="section-headline">No Strings. No Subscriptions.</h2>
+
+      <div class="pricing-grid">
+        <div class="price-card free">
+          <div class="price-badge">THE TOOL</div>
+          <h3 class="price-title">Free Forever</h3>
+          <ul class="price-features">
+            <li>All features unlocked</li>
+            <li>Unlimited transcript extractions</li>
+            <li>Works on all supported platforms</li>
+            <li>Zero data harvesting</li>
+            <li>No account required</li>
+          </ul>
+          <div class="price-bottom">
+            <div class="price-amount">0 sats</div>
+          </div>
+        </div>
+
+        <div class="price-card v4v" id="v4vCard">
+          <div class="price-badge">TO SUPPORT</div>
+          <h3 class="price-title">Value-for-Value (V4V)</h3>
+          <p class="price-desc">If this tool saves you time, consider sending a Zap or supporting via Lightning. Not
+            required—just appreciated.</p>
+          <div class="lightning-box">
+            <svg class="lightning-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z" />
+            </svg>
+            <span class="lightning-address">⚡ flaxhorse13@primal.net</span>
+          </div>
+          <div class="price-bottom">
+            <div class="price-amount"><span id="satsSlot">100</span> sats</div>
+            <span class="price-subtext">(up to you)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-headline">Frequently Asked Questions</h2>
+      <p class="section-subline">Answers to common questions about our professional transcript extractor for students,
+        creators, and researchers.</p>
+
+      <div class="faq-grid">
+        <details class="faq-item">
+          <summary class="faq-question">How does Ditto's local transcript extraction work?</summary>
+          <div class="faq-answer">
+            <p>When you click Ditto, it reads the video's existing caption track directly from the page DOM. This data
+              is already loaded in your browser—Ditto simply extracts and formats it. Nothing leaves your device. No
+              server requests. No API calls. Pure client-side processing.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Is Ditto really free to use?</summary>
+          <div class="faq-answer">
+            <p>Yes. Ditto is MIT-licensed open-source software. There are no premium tiers, no paywalls, no free trials.
+              The V4V model means you can optionally support development via Lightning, but the tool is fully functional
+              without payment.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">What video platforms does Ditto support?</summary>
+          <div class="faq-answer">
+            <p>Ditto is built to identify transcript elements on most major platforms. While we optimize for YouTube,
+              Udemy, and Coursera, the tool's heuristic engine is designed to find hidden text on almost any platform
+              with a native video player.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Why should I trust the Ditto browser extension?</summary>
+          <div class="faq-answer">
+            <p>Every line of code is public on GitHub. The extension requests only two permissions: activeTab (to read
+              the current page when you click) and clipboardWrite (to copy the transcript). No background data
+              collection. No analytics. Audit it yourself.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">What is the best YouTube transcript generator for privacy?</summary>
+          <div class="faq-answer">
+            <p>Ditto is the only 100% local, no-account transcript extractor built for the sovereign web. Unlike
+              cloud-based tools, Ditto processes everything in your browser with zero data leaving your device.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">How do I extract transcripts from Teachable, Kajabi, or Circle.so?</summary>
+          <div class="faq-answer">
+            <p>Ditto's universal heuristic engine identifies text elements on most gated course platforms automatically.
+              Simply navigate to any video with captions and click the Ditto icon to extract the transcript.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Can I export YouTube transcripts directly to Markdown or Notion?</summary>
+          <div class="faq-answer">
+            <p>Yes. Ditto copies clean text to your clipboard, perfectly formatted for instant pasting into Notion,
+              Obsidian, or any Markdown editor. No reformatting required.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">How do I convert YouTube to text?</summary>
+          <div class="faq-answer">
+            <p>To convert YouTube to text, install the Ditto extension, navigate to any YouTube video with captions, and
+              click the Ditto icon. The transcript is instantly extracted and copied to your clipboard—no account
+              needed, no data sent to servers.</p>
+          </div>
+        </details>
+      </div>
+
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank"
+        rel="noopener" class="cta-primary cta-bottom">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Lightning Modal -->
+  <div class="lightning-modal" id="lightningModal">
+    <div class="lightning-modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 class="modal-title">Support Ditto via Lightning</h3>
+      <div class="qr-placeholder">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=lightning:flaxhorse13@primal.net"
+          alt="Lightning QR Code" class="qr-code">
+      </div>
+      <div class="lightning-address-box">
+        <code class="lightning-address-text" id="lightningAddress">flaxhorse13@primal.net</code>
+        <button class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+      <a href="lightning:flaxhorse13@primal.net" class="open-wallet-btn">Open in Wallet</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <!-- Creator Section -->
+      <div class="creator-section">
+        <img src="images/jasper-van-de-ree.webp" alt="Jasper van de Ree" class="creator-photo">
+        <p class="creator-text">Hey <span class="wave-emoji">👋</span> I'm <a href="https://www.jaspervanderee.com"
+            target="_blank" rel="noopener" class="creator-link">Jasper</a>, building tools for the sovereign individual.
+          Follow my work on <a href="https://njump.me/npub165w944kqt29hrt90l2ssc0rvmhf0u77dgezskknfnczr7r030v0s2g6kae"
+            target="_blank" rel="noopener" class="creator-link">Nostr</a>.</p>
+      </div>
+
+      <!-- Footer Grid -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">How it works</h4>
+          <ul class="footer-col-list">
+            <li><a href="/video-transcript-generator" class="footer-col-link"><span
+                  class="footer-platform-highlight">Universal Support</span> — All Platforms</a></li>
+            <li><a href="/udemy-notes-extractor" class="footer-col-link">How to get transcripts from <span
+                  class="footer-platform-highlight">Udemy</span></a></li>
+            <li><a href="/vimeo-transcript-generator" class="footer-col-link">How to get transcripts from <span
+                  class="footer-platform-highlight">Vimeo</span></a></li>
+            <li><a href="/rumble-transcript-generator" class="footer-col-link">How to get transcripts from <span
+                  class="footer-platform-highlight">Rumble</span></a></li>
+            <li><a href="/coursera-transcript-extractor" class="footer-col-link">How to extract transcripts from
+                <span class="footer-platform-highlight">Coursera</span></a></li>
+            <li><a href="/kajabi-transcript-extractor" class="footer-col-link">Extracting Wistia transcripts from
+                <span class="footer-platform-highlight">Kajabi</span></a></li>
+            <li><a href="/teachable-transcript-extractor" class="footer-col-link">How to extract transcripts from
+                <span class="footer-platform-highlight">Teachable</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Compare</h4>
+          <ul class="footer-col-list">
+            <li><a href="/ditto-vs-notegpt" class="footer-col-link">Ditto vs <span
+                  class="footer-platform-highlight">NoteGPT</span></a></li>
+            <li><a href="/ditto-vs-youtube-transcript-io" class="footer-col-link">Ditto vs <span
+                  class="footer-platform-highlight">YouTube-Transcript.io</span></a></li>
+            <li><a href="/ditto-vs-tactiq" class="footer-col-link">Ditto vs <span
+                  class="footer-platform-highlight">Tactiq</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Use Cases</h4>
+          <ul class="footer-col-list">
+            <li><a href="/transcripts-for-students" class="footer-col-link">For <span
+                  class="footer-platform-highlight">Students</span></a></li>
+            <li><a href="/transcripts-for-creators" class="footer-col-link">For <span
+                  class="footer-platform-highlight">Creators</span></a></li>
+            <li><a href="/transcripts-for-high-agency" class="footer-col-link">For <span
+                  class="footer-platform-highlight">High Agency</span></a></li>
+            <li><a href="/transcripts-for-sovereign-individuals" class="footer-col-link">For <span
+                  class="footer-platform-highlight">Sovereign Individuals</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-col-list">
+            <li><a href="/privacy" class="footer-col-link">Privacy Promise</a></li>
+            <li>
+              <a href="https://github.com/jaspervanderee/ditto" target="_blank" rel="noopener"
+                class="footer-col-link footer-col-link-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="footer-col-icon">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                View Source
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">More</h4>
+          <ul class="footer-col-list">
+            <li><a href="https://buoybitcoin.com/" target="_blank" rel="noopener" class="footer-col-link">Buoy
+                Bitcoin</a></li>
+            <li><a href="https://www.breen.studio/" target="_blank" rel="noopener" class="footer-col-link">Studio
+                Breen</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="icons/icon48-dark.png" alt="Ditto transcript generator logo" class="footer-logo">
+          <span class="footer-tagline">Transcript Generator. Privacy First.</span>
+        </div>
+        <p class="footer-copy"><span id="currentYear">2026</span> Ditto. MIT License. Your data belongs to you.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The definitive tool for the sovereign individual. Extract transcripts locally, process with local AI, and store in encrypted vaults. No account, no cloud, 100% private.">
+  <meta name="keywords" content="sovereign research tool, permissionless transcript extractor, local-first video to text, private data pipeline, local AI transcripts, encrypted notes, data sovereignty">
+  <meta name="author" content="Ditto">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://dittotranscriptgenerator.com/transcripts-for-sovereign-individuals">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sovereign Research Tool | Private & Local Transcript Extraction">
+  <meta property="og:description" content="The definitive tool for the sovereign individual. Extract transcripts locally, process with local AI, and store in encrypted vaults. No account, no cloud, 100% private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dittotranscriptgenerator.com/transcripts-for-sovereign-individuals">
+  <meta property="og:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Ditto Transcript Generator">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sovereign Research Tool | Private & Local Transcript Extraction">
+  <meta name="twitter:description" content="The definitive tool for the sovereign individual. Extract transcripts locally, process with local AI, and store in encrypted vaults. No account, no cloud, 100% private.">
+  <meta name="twitter:image" content="https://dittotranscriptgenerator.com/images/ditto-transcript-generator-social.png">
+  
+  <link rel="icon" type="image/png" href="icons/icon32-bg.png">
+  <title>Sovereign Research Tool | Private & Local Transcript Extraction</title>
+  
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="images/ditto-transcript-logo-yellow.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="landing.css" as="style">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="udemy.css">
+  <link rel="stylesheet" href="hub.css">
+  
+  <!-- SoftwareApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ditto — Sovereign Research Tool",
+    "description": "The definitive tool for the sovereign individual. Extract transcripts locally, process with local AI, and store in encrypted vaults. No account, no cloud, 100% private.",
+    "applicationCategory": "BrowserExtension",
+    "operatingSystem": "Chrome, Edge, Brave",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jasper van de Ree",
+      "url": "https://jaspervanderee.com"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://dittotranscriptgenerator.com/transcripts-for-sovereign-individuals",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm",
+    "softwareVersion": "1.0",
+    "permissions": "activeTab, clipboardWrite"
+  }
+  </script>
+  
+  <!-- BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://dittotranscriptgenerator.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Video Transcript Generator",
+        "item": "https://dittotranscriptgenerator.com/video-transcript-generator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Use Cases",
+        "item": "https://dittotranscriptgenerator.com/video-transcript-generator#use-cases"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Sovereign Individuals",
+        "item": "https://dittotranscriptgenerator.com/transcripts-for-sovereign-individuals"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- HowTo Schema for Sovereign Workflow -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Build a Sovereign Research Pipeline",
+    "description": "A 3-phase workflow for privacy-conscious researchers to capture, clean, and secure video transcripts locally.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Permissionless Capture",
+        "text": "Capture data from the entire web. From public forums like YouTube and Rumble to private course portals you've already purchased."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Zero-Trace Cleaning",
+        "text": "Clean your data locally. Ditto strips out timecode noise and reconstructs paragraphs in your browser tab. No server requests, no digital footprint."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Secure Synthesis",
+        "text": "Feed clean transcripts into local LLMs like Ollama for synthesis. Store final assets in encrypted vaults or local Markdown files."
+      }
+    ]
+  }
+  </script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b701d444-20ee-4461-b605-13c0e882cefe"></script>
+</head>
+<body>
+  <!-- Scanline Overlay for Retrowave Effect -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-floor"></div>
+      <div class="sun"></div>
+    </div>
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/video-transcript-generator">Video Transcript Generator</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Use Cases</span>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Sovereign Individuals</span>
+    </nav>
+    
+    <div class="container hero-content">
+      <a href="/">
+        <img src="images/ditto-transcript-logo-yellow.svg" alt="Ditto - Privacy-First Transcript Generator" class="hero-logo">
+      </a>
+      
+      <!-- Eyebrow Span -->
+      <span class="hero-eyebrow">Sovereign Research Tool for Privacy-Conscious Individuals</span>
+      
+      <!-- H1 - SEO headline -->
+      <h1 class="hero-seo-headline">Permissionless Research & Data Sovereignty</h1>
+      
+      <!-- H2 - Visual headline -->
+      <h2 class="hero-visual-headline">No cloud, no trace, no data tax. Your research pipeline is nobody's business.</h2>
+      
+      <!-- Sovereign Solution Paragraph -->
+      <p class="sovereign-solution">
+        Your research, your hardware, your rules. Ditto is the permissionless transcript extractor built for researchers, security professionals, and individuals who demand <strong>absolute data sovereignty</strong>. Extract transcripts locally, process with local AI, and store in encrypted vaults. No account registration, no cloud dependency, no corporate surveillance of your intellectual interests.
+      </p>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary">
+        Add to Browser — It's Free
+      </a>
+      <span class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="badge-icon">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+        </svg>
+        MIT Licensed. Open Source. Zero Cloud Dependency.
+      </span>
+
+      <!-- Platform Badge -->
+      <div class="compatibility-inline">
+        <div class="compatibility-logos">
+          <div class="logo-track">
+            <img src="images/youtube-logo.svg" alt="YouTube transcript extraction" class="compat-logo">
+            <img src="images/udemy-logo.svg" alt="Udemy transcript extraction" class="compat-logo">
+            <img src="images/coursera-logo.svg" alt="Coursera transcript extraction" class="compat-logo">
+            <img src="images/kajabi-logo.svg" alt="Kajabi transcript extraction" class="compat-logo">
+            <img src="images/rumble-logo.svg" alt="Rumble transcript extraction" class="compat-logo">
+            <img src="images/teachable-logo.svg" alt="Teachable transcript extraction" class="compat-logo">
+            <!-- Duplicates for mobile scroll -->
+            <img src="images/youtube-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/udemy-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/coursera-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/kajabi-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/rumble-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+            <img src="images/teachable-logo.svg" alt="" class="compat-logo compat-logo-dup" aria-hidden="true">
+          </div>
+        </div>
+        <p class="compatibility-tagline">Pierce the digital veil. Extract from any platform with captions.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sovereign Workflow Section -->
+  <section class="engine-section workflow-section" id="workflow">
+    <div class="container">
+      <h2 class="section-headline">The Sovereign Workflow</h2>
+      <p class="section-subline">From permissionless capture to encrypted storage—your data never leaves your hardware.</p>
+      
+      <div class="workflow-stack">
+        <!-- Phase 1: Permissionless Capture -->
+        <div class="workflow-phase">
+          <div class="workflow-phase-header">
+            <span class="engine-number">1.</span>
+            <h3 class="engine-title">Permissionless capture from</h3>
+          </div>
+          <p class="engine-desc">Capture data from the entire web. From public forums like YouTube and Rumble to private course portals you've already purchased. Ditto pierces the digital veil without asking for permission.</p>
+          
+          <!-- Platform Logo Track -->
+          <div class="workflow-sources">
+            <div class="workflow-logo-track">
+              <div class="workflow-logo-item">
+                <img src="images/youtube-transcript-generator-logo.svg" alt="YouTube" class="workflow-logo">
+                <span class="workflow-logo-name">YouTube</span>
+              </div>
+              <div class="workflow-logo-item">
+                <img src="images/udemy-transcript-generator-logo.svg" alt="Udemy" class="workflow-logo">
+                <span class="workflow-logo-name">Udemy</span>
+              </div>
+              <div class="workflow-logo-item">
+                <img src="images/coursera-transcript-generator-logo.svg" alt="Coursera" class="workflow-logo">
+                <span class="workflow-logo-name">Coursera</span>
+              </div>
+              <div class="workflow-logo-item">
+                <img src="images/kajabi-transcript-generator-logo.svg" alt="Kajabi" class="workflow-logo">
+                <span class="workflow-logo-name">Kajabi</span>
+              </div>
+              <div class="workflow-logo-item">
+                <img src="images/rumble-transcript-generator-logo.svg" alt="Rumble" class="workflow-logo">
+                <span class="workflow-logo-name">Rumble</span>
+              </div>
+              <div class="workflow-logo-item">
+                <img src="images/teachable-transcript-generator-logo.svg" alt="Teachable" class="workflow-logo">
+                <span class="workflow-logo-name">Teachable</span>
+              </div>
+            </div>
+            <span class="workflow-caption">Extract from any platform—no API keys, no rate limits, no surveillance</span>
+          </div>
+        </div>
+        
+        <!-- Phase 2: Zero-Trace Cleaning -->
+        <div class="workflow-phase">
+          <div class="workflow-phase-header">
+            <span class="engine-number">2.</span>
+            <h3 class="engine-title">Private extraction</h3>
+          </div>
+          <p class="engine-desc">Clean your data locally. Ditto intelligently strips out timecode noise and reconstructs paragraphs in your browser tab. No server requests, no digital footprint.</p>
+          
+          <!-- Before/After Split View -->
+          <div class="split-view">
+            <div class="split-panel split-before">
+              
+              <div class="split-content terminal-style">
+                <code>00:01:23 The security implications of</code>
+                <code>00:01:26 centralized data storage are</code>
+                <code>00:01:28 fundamentally incompatible with</code>
+                <code>00:01:31 individual sovereignty so let's</code>
+                <code>00:01:34 examine the local-first alternative...</code>
+              </div>
+            </div>
+            <div class="split-divider">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="split-arrow">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <div class="split-panel split-after">
+              
+              <div class="split-content clean-style">
+                <p>The security implications of centralized data storage are fundamentally incompatible with individual sovereignty.</p>
+                <p>Let's examine the local-first alternative...</p>
+              </div>
+            </div>
+          </div>
+          <span class="workflow-caption">Local Processing Engine—Zero Network Requests</span>
+        </div>
+        
+        <!-- Phase 3: Secure Synthesis -->
+        <div class="workflow-phase">
+          <div class="workflow-phase-header">
+            <span class="engine-number">3.</span>
+            <h3 class="engine-title">Secure Synthesis</h3>
+          </div>
+          <p class="engine-desc">Process and protect. Feed your clean transcripts into local LLMs like Ollama or PrivateGPT for synthesis. Store your final assets in encrypted vaults or local Markdown files. Your knowledge remains under your physical control.</p>
+          
+          <!-- Destination Logos -->
+          <div class="workflow-destinations">
+            <div class="destination-logos">
+              <div class="destination-logo">
+                <img src="images/joplin-logo.svg" alt="Joplin" class="destination-logo-img">
+                <span class="destination-name">Joplin</span>
+              </div>
+              <div class="destination-logo">
+                <img src="images/standard-notes-logo.svg" alt="Standard Notes Encrypted" class="destination-logo-img">
+                <span class="destination-name">Standard Notes</span>
+              </div>
+              <div class="destination-logo">
+                <img src="images/ollama-logo.svg" alt="Ollama" class="destination-logo-img">
+                <span class="destination-name">Ollama</span>
+              </div>
+              <div class="destination-logo">
+                <img src="images/opencode-logo.svg" alt="Opencode" class="destination-logo-img">
+                <span class="destination-name">opencode</span>
+              </div>
+            </div>
+            <span class="workflow-caption">Your knowledge vault—encrypted, local, sovereign</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Sovereign Edge Section -->
+  <section class="privacy-first" id="sovereign-edge">
+    <div class="container">
+      <h2 class="section-headline">The Sovereign Edge</h2>
+      <p class="section-subline">Why security-conscious researchers choose Ditto.</p>
+      
+      <div class="privacy-grid">
+        <div class="privacy-card privacy-trust-highlight">
+          <img src="images/ditto-open-source.svg" alt="Permissionless and forkable icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Permissionless & Forkable</h3>
+          <p class="privacy-desc">Ditto is MIT-licensed and open-source. If the developer disappears, the tool remains yours. Fork it, audit it, own it. No vendor lock-in, no subscription dependency, no single point of failure in your research infrastructure.</p>
+        </div>
+        
+        <div class="privacy-card">
+          <img src="images/ditto-private.svg" alt="Zero data tax icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Zero Data Tax</h3>
+          <p class="privacy-desc">Stop trading your research history for "free" cloud services. Ditto has no account registration and no data harvesting. Your identity and your interests are invisible to the corporate web. What you research is nobody's business but yours.</p>
+        </div>
+        
+        <div class="privacy-card">
+          <img src="images/ditto-secure.svg" alt="Local-first architecture icon" class="privacy-icon-img">
+          <h3 class="privacy-title">Local-First Architecture</h3>
+          <p class="privacy-desc">Extraction, formatting, and synthesis happen on your hardware. By removing the third-party middleman, you remove the single point of failure in your research pipeline. No cloud outages, no API deprecations, no terms of service changes.</p>
+        </div>
+      </div>
+      
+      <a href="https://chromewebstore.google.com/detail/ditto/dleoedkgocakdfeblljodfpgfkbgjkhm" target="_blank" rel="noopener" class="cta-primary cta-comparison">
+        Add to Browser — It's Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Platform Support Section -->
+  <section class="features" id="platforms">
+    <div class="container">
+      <h2 class="section-headline">Pierce Any Digital Veil</h2>
+      <p class="section-subline">Ditto works wherever there are captions—no exceptions.</p>
+      
+      <div class="platform-grid">
+        <!-- YouTube -->
+        <div class="platform-card">
+          <img src="images/youtube-transcript-generator-logo.svg" alt="YouTube transcript extractor" class="platform-logo">
+          <h3 class="platform-title">YouTube</h3>
+          <p class="platform-desc">Extract transcripts from any YouTube video with captions. Public lectures, conference talks, documentary research—all captured locally.</p>
+          <a href="/" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Rumble -->
+        <div class="platform-card">
+          <img src="images/rumble-transcript-generator-logo.svg" alt="Rumble transcript extractor" class="platform-logo">
+          <h3 class="platform-title">Rumble</h3>
+          <p class="platform-desc">Access content that lives outside mainstream platforms. Ditto extracts transcripts from Rumble's VTT tracks with full accuracy.</p>
+          <a href="/rumble-transcript-generator" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Udemy -->
+        <div class="platform-card">
+          <img src="images/udemy-transcript-generator-logo.svg" alt="Udemy transcript extractor" class="platform-logo">
+          <h3 class="platform-title">Udemy</h3>
+          <p class="platform-desc">Extract transcripts from courses you've purchased. Your paid content, your extracted knowledge, your local storage.</p>
+          <a href="/udemy-notes-extractor" class="view-guide-btn">
+            View Guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Private Portals -->
+        <div class="platform-card">
+          <img src="images/teachable-transcript-generator-logo.svg" alt="Private portal transcript extractor" class="platform-logo">
+          <h3 class="platform-title">Private Portals</h3>
+          <p class="platform-desc">Ditto's heuristic engine works on Teachable, Kajabi, Coursera, and most platforms with embedded video players and VTT tracks.</p>
+          <a href="/video-transcript-generator" class="view-guide-btn">
+            All Platforms
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request Platform Section -->
+  <section class="request-section" id="request">
+    <div class="container">
+      <div class="request-box">
+        <h2 class="request-title">Need Support for a Specific Platform?</h2>
+        <p class="request-desc">Ditto is open-source and community-driven. If you encounter a platform where extraction fails, open a GitHub issue or submit a pull request. Audit the code yourself—transparency is a feature, not a bug.</p>
+        <a href="https://github.com/jaspervanderee/ditto/issues" target="_blank" rel="noopener" class="request-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          View Source & Request Features
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <!-- Creator Section -->
+      <div class="creator-section">
+        <img src="images/jasper-van-de-ree.webp" alt="Jasper van de Ree" class="creator-photo">
+        <p class="creator-text">Hey <span class="wave-emoji">👋</span> I'm <a href="https://www.jaspervanderee.com" target="_blank" rel="noopener" class="creator-link">Jasper</a>, building tools for the sovereign individual. Follow my work on <a href="https://njump.me/npub165w944kqt29hrt90l2ssc0rvmhf0u77dgezskknfnczr7r030v0s2g6kae" target="_blank" rel="noopener" class="creator-link">Nostr</a>.</p>
+      </div>
+      
+      <!-- Footer Grid -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">How it works</h4>
+          <ul class="footer-col-list">
+            <li><a href="/" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">YouTube</span></a></li>
+            <li><a href="/udemy-notes-extractor" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">Udemy</span></a></li>
+            <li><a href="/rumble-transcript-generator" class="footer-col-link">How to get transcripts from <span class="footer-platform-highlight">Rumble</span></a></li>
+            <li><a href="/coursera-transcript-extractor" class="footer-col-link">How to extract transcripts from <span class="footer-platform-highlight">Coursera</span></a></li>
+            <li><a href="/kajabi-transcript-extractor" class="footer-col-link">Extracting Wistia transcripts from <span class="footer-platform-highlight">Kajabi</span></a></li>
+            <li><a href="/teachable-transcript-extractor" class="footer-col-link">How to extract transcripts from <span class="footer-platform-highlight">Teachable</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Compare</h4>
+          <ul class="footer-col-list">
+            <li><a href="/ditto-vs-notegpt" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">NoteGPT</span></a></li>
+            <li><a href="/ditto-vs-youtube-transcript-io" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">YouTube-Transcript.io</span></a></li>
+            <li><a href="/ditto-vs-tactiq" class="footer-col-link">Ditto vs <span class="footer-platform-highlight">Tactiq</span></a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Use Cases</h4>
+          <ul class="footer-col-list">
+            <li><a href="/transcripts-for-students" class="footer-col-link">For <span class="footer-platform-highlight">Students</span></a></li>
+            <li><a href="/transcripts-for-creators" class="footer-col-link">For <span class="footer-platform-highlight">Creators</span></a></li>
+            <li><a href="/transcripts-for-high-agency" class="footer-col-link">For <span class="footer-platform-highlight">High Agency</span></a></li>
+            <li><a href="/transcripts-for-sovereign-individuals" class="footer-col-link">For <span class="footer-platform-highlight">Sovereign Individuals</span></a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-col-list">
+            <li><a href="/privacy" class="footer-col-link">Privacy Promise</a></li>
+            <li>
+              <a href="https://github.com/jaspervanderee/ditto" target="_blank" rel="noopener" class="footer-col-link footer-col-link-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="footer-col-icon">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                View Source
+              </a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4 class="footer-col-title">More</h4>
+          <ul class="footer-col-list">
+            <li><a href="/" class="footer-col-link">Ditto Home</a></li>
+            <li><a href="https://buoybitcoin.com/" target="_blank" rel="noopener" class="footer-col-link">Buoy Bitcoin</a></li>
+            <li><a href="https://www.breen.studio/" target="_blank" rel="noopener" class="footer-col-link">Studio Breen</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <img src="icons/icon48-dark.png" alt="Ditto transcript generator logo" class="footer-logo">
+          <span class="footer-tagline">Sovereign Research Tool. Local-First. Privacy Always.</span>
+        </div>
+        <p class="footer-copy"><span id="currentYear">2026</span> Ditto. MIT License. Your data belongs to you.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>
