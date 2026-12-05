@@ -1,4 +1,4 @@
-// Based on Ditto by Jasper van de Ree (MIT) — github.com/jaspervanderee/ditto
+// Based on Ditto by Jasper van de Ree (MIT) - github.com/jaspervanderee/ditto
 
 (function () {
   'use strict';
@@ -672,7 +672,7 @@
           if (processed) return { transcript: processed };
         }
       } catch {
-        // Malformed JSON-LD — skip.
+        // Malformed JSON-LD - skip.
       }
     }
 

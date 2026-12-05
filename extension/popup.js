@@ -1,4 +1,4 @@
-// Based on Ditto by Jasper van de Ree (MIT) — github.com/jaspervanderee/ditto
+// Based on Ditto by Jasper van de Ree (MIT) - github.com/jaspervanderee/ditto
 
 chrome.runtime.sendMessage({ type: 'CHECK_THEME' });
 

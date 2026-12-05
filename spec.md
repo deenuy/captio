@@ -32,10 +32,10 @@
 **Manifest Version:** 3
 
 **Permissions:**
-- `activeTab` — Read current page when user clicks
-- `scripting` — Inject content script on demand
-- `clipboardWrite` — Copy extracted transcript
-- `offscreen` — Theme detection for dynamic icon switching
+- `activeTab` - Read current page when user clicks
+- `scripting` - Inject content script on demand
+- `clipboardWrite` - Copy extracted transcript
+- `offscreen` - Theme detection for dynamic icon switching
 
 **Core Files** (all in `extension/` folder):
 
@@ -43,7 +43,7 @@
 |------|---------|
 | `manifest.json` | Extension configuration |
 | `background.js` | Service worker for icon theme switching (dark/light mode detection via offscreen document) |
-| `content.js` | Main extraction engine—platform detection and transcript scraping |
+| `content.js` | Main extraction engine-platform detection and transcript scraping |
 | `popup.html/js/css` | Minimal popup UI showing extraction status (Working → Success/Error) |
 | `offscreen.html/js` | Hidden document for `matchMedia` theme detection |
 | `onboarding.html/js/css` | First-run welcome page explaining the tool |
@@ -102,8 +102,8 @@ Ditto uses a **heuristic engine** that automatically detects the optimal extract
 The site is built to maximize authority and capture search intent.
 
 **A. The Core Hubs:**
-- `index.html` — Targets "YouTube Transcript Generator" (highest volume keyword). Main landing page with comparison table, platform grid, privacy section, FAQ.
-- `video-transcript-generator.html` — Universal hub/directory of 100+ supported platforms. Targets "Video Transcript Generator."
+- `index.html` - Targets "YouTube Transcript Generator" (highest volume keyword). Main landing page with comparison table, platform grid, privacy section, FAQ.
+- `video-transcript-generator.html` - Universal hub/directory of 100+ supported platforms. Targets "Video Transcript Generator."
 
 **B. Platform Spoke Pages:**
 Each platform has a dedicated page with how-to guide, FAQ, and HowTo schema markup.
@@ -121,32 +121,32 @@ Persona-targeted pages optimizing for intent:
 
 | File | Persona | Messaging |
 |------|---------|-----------|
-| `transcripts-for-students.html` | Students | "Turn lectures into exam-ready notes" — Workflow: Capture → Clean → Notion/Obsidian |
-| `transcripts-for-creators.html` | Creators | "High-velocity content repurposing" — Workflow: Capture → Clean → AI Refinery (Claude/ChatGPT) |
-| `transcripts-for-high-agency.html` | High-Agency Thinkers | "Intellectual asset management" — Workflow: Capture → Clean → Synthesis tools (Perplexity/Tana) |
-| `transcripts-for-sovereign-individuals.html` | Sovereign Individuals | "Permissionless research" — Workflow: Capture → Clean → Local Processing (Ollama/PrivateGPT) |
+| `transcripts-for-students.html` | Students | "Turn lectures into exam-ready notes" - Workflow: Capture → Clean → Notion/Obsidian |
+| `transcripts-for-creators.html` | Creators | "High-velocity content repurposing" - Workflow: Capture → Clean → AI Refinery (Claude/ChatGPT) |
+| `transcripts-for-high-agency.html` | High-Agency Thinkers | "Intellectual asset management" - Workflow: Capture → Clean → Synthesis tools (Perplexity/Tana) |
+| `transcripts-for-sovereign-individuals.html` | Sovereign Individuals | "Permissionless research" - Workflow: Capture → Clean → Local Processing (Ollama/PrivateGPT) |
 
 **D. Rivalry/Interception Pages:**
 Comparison pages targeting competitor keywords:
 
 | File | Battle |
 |------|--------|
-| `ditto-vs-notegpt.html` | "Local vs. Cloud" — Privacy focus |
-| `ditto-vs-tactiq.html` | "Invisible vs. Intrusive" — Minimal permissions |
-| `ditto-vs-youtube-transcript-io.html` | "Unlimited vs. Token Tax" — No usage limits |
+| `ditto-vs-notegpt.html` | "Local vs. Cloud" - Privacy focus |
+| `ditto-vs-tactiq.html` | "Invisible vs. Intrusive" - Minimal permissions |
+| `ditto-vs-youtube-transcript-io.html` | "Unlimited vs. Token Tax" - No usage limits |
 
 **E. Supporting Pages:**
-- `privacy.html` — Privacy Promise page explaining no data collection
-- `onboarding.html` — Extension first-run experience
+- `privacy.html` - Privacy Promise page explaining no data collection
+- `onboarding.html` - Extension first-run experience
 
 ### 3.2 SEO Schema Markup
 
 Each page includes appropriate JSON-LD schema:
-- `FAQPage` — For FAQ sections
-- `SoftwareApplication` — For the extension
-- `BreadcrumbList` — Site navigation
-- `Organization` — Brand/author info
-- `HowTo` — Step-by-step workflows on use case pages
+- `FAQPage` - For FAQ sections
+- `SoftwareApplication` - For the extension
+- `BreadcrumbList` - Site navigation
+- `Organization` - Brand/author info
+- `HowTo` - Step-by-step workflows on use case pages
 
 ---
 
@@ -169,19 +169,19 @@ Each page includes appropriate JSON-LD schema:
 ```
 
 **Typography:**
-- `Outfit` — Primary sans-serif (headings, body)
-- `JetBrains Mono` — Monospace for code, terminal-style elements
+- `Outfit` - Primary sans-serif (headings, body)
+- `JetBrains Mono` - Monospace for code, terminal-style elements
 
 ### 4.2 Key UI Components
 
-- **Scanlines overlay** — Fixed CRT effect across all pages
-- **Hero background** — Grid floor with perspective transform + gradient sun
-- **Comparison table** — Cloud vs. Ditto feature comparison
-- **Before/After split view** — Demonstrates timestamp removal and paragraph formatting
-- **Platform cards** — Logo, title, description, "View Guide" link
-- **FAQ accordion** — Native `<details>` elements with single-open behavior
-- **Lightning modal** — QR code and Lightning address for V4V support
-- **Ghost browser animation** — Hero demo showing extension workflow
+- **Scanlines overlay** - Fixed CRT effect across all pages
+- **Hero background** - Grid floor with perspective transform + gradient sun
+- **Comparison table** - Cloud vs. Ditto feature comparison
+- **Before/After split view** - Demonstrates timestamp removal and paragraph formatting
+- **Platform cards** - Logo, title, description, "View Guide" link
+- **FAQ accordion** - Native `<details>` elements with single-open behavior
+- **Lightning modal** - QR code and Lightning address for V4V support
+- **Ghost browser animation** - Hero demo showing extension workflow
 
 ### 4.3 CSS File Structure
 
@@ -273,27 +273,27 @@ app/
 Both `extension/icons/` and `website/icons/` contain the same icon set.
 
 Three variants for each size (16, 32, 48, 128):
-- `icon{size}-light.png` — For light system theme (dark icon)
-- `icon{size}-dark.png` — For dark system theme (light icon)
-- `icon{size}-bg.png` — With background (favicon, social)
+- `icon{size}-light.png` - For light system theme (dark icon)
+- `icon{size}-dark.png` - For dark system theme (light icon)
+- `icon{size}-bg.png` - With background (favicon, social)
 
 ### 6.2 Images (`website/images/`)
 
 **Logos:**
-- `ditto-transcript-logo-yellow.svg` — Main site logo
+- `ditto-transcript-logo-yellow.svg` - Main site logo
 - Platform logos (YouTube, Udemy, Coursera, etc.)
 - AI tool logos (ChatGPT, Claude, Gemini, Perplexity, Ollama)
 - Note-taking app logos (Notion, Obsidian, Logseq, etc.)
 
 **Icons:**
-- `checkmark.svg`, `cross.svg` — Feature comparison
-- `arrow.svg`, `click.svg`, `clipboard.svg` — Process steps
-- `cloud.svg` — Cloud competitor representation
-- `ditto-*.svg` — Privacy, security, open-source, speed icons
+- `checkmark.svg`, `cross.svg` - Feature comparison
+- `arrow.svg`, `click.svg`, `clipboard.svg` - Process steps
+- `cloud.svg` - Cloud competitor representation
+- `ditto-*.svg` - Privacy, security, open-source, speed icons
 
 **Social:**
-- `ditto-transcript-generator-social.png` — Open Graph image (1200x630)
-- `jasper-van-de-ree.webp` — Creator photo for footer
+- `ditto-transcript-generator-social.png` - Open Graph image (1200x630)
+- `jasper-van-de-ree.webp` - Creator photo for footer
 
 ---
 
@@ -374,12 +374,12 @@ All website pages are in the `website/` folder.
 
 ## 10. Future Considerations
 
-- **Chrome Web Store publication** — Update download URL across all pages once published
-- **Real testimonials** — Replace placeholder quotes with verified Nostr/X testimonials
-- **GitHub integration** — Link to actual repo once public (currently placeholder)
-- **Analytics** — Consider privacy-respecting analytics (Plausible, Umami) if desired
-- **Additional platforms** — Circle.so, Vimeo, Skillshare scrapers if needed
-- **Internationalization** — Language detection for non-English VTT tracks
+- **Chrome Web Store publication** - Update download URL across all pages once published
+- **Real testimonials** - Replace placeholder quotes with verified Nostr/X testimonials
+- **GitHub integration** - Link to actual repo once public (currently placeholder)
+- **Analytics** - Consider privacy-respecting analytics (Plausible, Umami) if desired
+- **Additional platforms** - Circle.so, Vimeo, Skillshare scrapers if needed
+- **Internationalization** - Language detection for non-English VTT tracks
 
 ---
 

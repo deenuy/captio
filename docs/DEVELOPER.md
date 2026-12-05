@@ -1,4 +1,4 @@
-# Captio — Developer Reference
+# Captio - Developer Reference
 
 > **Credits:** This project is a fork of [Ditto](https://github.com/jaspervanderee/ditto) by [Jasper van de Ree](https://jaspervanderee.com), released under the MIT License.
 
@@ -14,14 +14,14 @@ Captio is a Chrome Extension (Manifest V3) that extracts transcripts from course
 
 ```
 extension/
-├── manifest.json        # MV3 config — permissions, icons, service worker
-├── background.js        # Service worker — icon theme switching (dark/light)
+├── manifest.json        # MV3 config - permissions, icons, service worker
+├── background.js        # Service worker - icon theme switching (dark/light)
 ├── offscreen.js         # matchMedia bridge for theme detection
 ├── offscreen.html       # Required host document for the offscreen API
-├── content.js           # Extraction engine — platform detection + scrapers
+├── content.js           # Extraction engine - platform detection + scrapers
 ├── popup.html           # Extension popup UI shell
-├── popup.js             # Popup logic — triggers extraction, shows status
-├── popup.css            # Popup styles — loading/success/error states
+├── popup.js             # Popup logic - triggers extraction, shows status
+├── popup.css            # Popup styles - loading/success/error states
 ├── onboarding.html/js/css  # First-run welcome page
 └── icons/               # 16/32/48/128px × light/dark/bg variants
 ```
@@ -105,10 +105,10 @@ Prefer English (`srclang="en"`), fall back to the first available track. Fetch t
 
 **Method:** Four-tier fallback chain.
 
-1. **JSON-LD scan** — Parse all `<script type="application/ld+json">` blocks; look for a `transcript` or `description` field on the video object matching the active video's hashed ID.
-2. **Direct VTT** — Fetch `https://fast.wistia.com/embed/captions/{id}.vtt`.
-3. **DOM overlay** — Query `.w-transcript-line`, `.w-transcript-cue`.
-4. **Shadow DOM** — Walk shadow roots on Wistia container elements.
+1. **JSON-LD scan** - Parse all `<script type="application/ld+json">` blocks; look for a `transcript` or `description` field on the video object matching the active video's hashed ID.
+2. **Direct VTT** - Fetch `https://fast.wistia.com/embed/captions/{id}.vtt`.
+3. **DOM overlay** - Query `.w-transcript-line`, `.w-transcript-cue`.
+4. **Shadow DOM** - Walk shadow roots on Wistia container elements.
 
 **Active video detection:** When multiple Wistia embeds are on the page, the scraper scores each by visible area ratio + proximity to the viewport centre, and picks the highest scorer.
 
@@ -168,7 +168,7 @@ Status updates mid-extraction (e.g. `"Fetching Subtitles..."`) are sent from `co
 ## Adding a New Platform Scraper
 
 1. Write an `async function scrapeMyPlatform()` that returns `{ transcript }` or `{ error }`.
-2. Call `processText(rawText)` before resolving — it handles cleanup and paragraph formatting.
+2. Call `processText(rawText)` before resolving - it handles cleanup and paragraph formatting.
 3. Add a hostname branch in the `extract()` function at the bottom of `content.js`.
 4. Test on a video that has captions; also test on one that doesn't (verify the error message).
 
@@ -187,4 +187,4 @@ No build step. No dependencies. No package manager.
 
 ## License & Attribution
 
-MIT License. Original project: **Ditto** by Jasper van de Ree — [github.com/jaspervanderee/ditto](https://github.com/jaspervanderee/ditto).
+MIT License. Original project: **Ditto** by Jasper van de Ree - [github.com/jaspervanderee/ditto](https://github.com/jaspervanderee/ditto).

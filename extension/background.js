@@ -1,4 +1,4 @@
-// Based on Ditto by Jasper van de Ree (MIT) — github.com/jaspervanderee/ditto
+// Based on Ditto by Jasper van de Ree (MIT) - github.com/jaspervanderee/ditto
 
 const OFFSCREEN_DOCUMENT_PATH = 'offscreen.html';
 

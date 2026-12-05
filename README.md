@@ -1,6 +1,11 @@
 # Captio
 
-**Privacy-first, 100% local transcript extractor.** Captio is a Chrome Extension that extracts transcripts from YouTube and major course platforms instantly — processing everything on your machine. No cloud, no accounts, no data harvesting.
+[![CodeQL](https://github.com/deenuy/captio/actions/workflows/codeql.yml/badge.svg)](https://github.com/deenuy/captio/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/deenuy/captio)](https://github.com/deenuy/captio/releases)
+[![Last commit](https://img.shields.io/github/last-commit/deenuy/captio)](https://github.com/deenuy/captio/commits/main)
+
+**Privacy-first, 100% local transcript extractor.** Captio is a Chrome Extension that extracts transcripts from YouTube and major course platforms instantly - processing everything on your machine. No cloud, no accounts, no data harvesting.
 
 > Built on top of [Ditto](https://github.com/jaspervanderee/ditto) by Jasper van de Ree (MIT License).
 
@@ -14,18 +19,18 @@ YouTube, Udemy, Coursera, Vimeo, Rumble, Hotmart, Wistia, Kajabi, Teachable, Cir
 
 ## What it is
 
-Captio is a Chrome/Brave extension that extracts transcripts from course pages including Udemy, YouTube, Coursera, Vimeo, Hotmart, Wistia, and Rumble — all locally, no external servers.
+Captio is a Chrome/Brave extension that extracts transcripts from course pages including Udemy, YouTube, Coursera, Vimeo, Hotmart, Wistia, and Rumble - all locally, no external servers.
 
 ---
 
 ## Installation
 
-**Step 1** — Open the Chrome/Brave extensions page:
+**Step 1** - Open the Chrome/Brave extensions page:
 ```
 chrome://extensions
 ```
 
-**Step 2** — Load the extension:
+**Step 2** - Load the extension:
 - Enable **Developer mode** (toggle, top right)
 - Click **Load unpacked**
 - Select the `extension/` folder from this repo
@@ -46,7 +51,7 @@ No `npm install`, no build step. Pure JS with no dependencies.
 
 ## Usage
 
-Navigate to any supported video page and click the Captio icon. The transcript is copied to your clipboard automatically — timestamps removed, formatted into clean paragraphs.
+Navigate to any supported video page and click the Captio icon. The transcript is copied to your clipboard automatically - timestamps removed, formatted into clean paragraphs.
 
 ---
 
