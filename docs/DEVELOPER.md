@@ -39,6 +39,7 @@ MV3 service workers have no DOM, so `window.matchMedia` is unavailable in `backg
 | `activeTab` | Read the page the user is currently on |
 | `scripting` | Inject `content.js` on demand |
 | `clipboardWrite` | Copy the extracted transcript |
+| `downloads` | Save the transcript as a markdown file without a save dialog |
 | `offscreen` | Theme detection via matchMedia |
 | `https://player.hotmart.com/*` (optional) | Hotmart embeds load in a cross-origin iframe; the host page can't reach it without this permission |
 
@@ -50,7 +51,9 @@ MV3 service workers have no DOM, so `window.matchMedia` is unavailable in `backg
 2. `popup.js` injects `content.js` into the active tab (all frames).
 3. `content.js` reads `window.location.hostname` and routes to the matching scraper.
 4. The scraper returns `{ transcript: string }` or `{ error: string }`.
-5. `popup.js` copies the transcript to the clipboard and shows success/error UI.
+5. `popup.js` copies the transcript to the clipboard.
+6. `popup.js` reads the video and course title from the top frame, builds a markdown file, and saves it to the Downloads folder through `chrome.downloads` (`saveAs: false`, so no dialog). The filename is `<course>_<video>_<date>_<time>.md`; names are slugified and a clash gets a numeric suffix.
+7. The popup shows success if either the copy or the save worked, and an error otherwise.
 
 ---
 

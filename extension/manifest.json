@@ -13,6 +13,7 @@
     "activeTab",
     "scripting",
     "clipboardWrite",
+    "downloads",
     "offscreen"
   ],
   "background": {

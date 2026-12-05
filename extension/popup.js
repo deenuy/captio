@@ -42,6 +42,80 @@ async function copyToClipboard(text) {
   }
 }
 
+// Serialized into the page by executeScript, so it must not reference popup scope.
+function readPageInfo() {
+  const text = (selector) => document.querySelector(selector)?.textContent.trim() || '';
+  const pageTitle = document.title
+    .replace(/\s[|-]\s(Udemy|YouTube|Coursera|Vimeo|Rumble)\s*$/i, '')
+    .trim();
+
+  let video = '';
+  let course = '';
+
+  if (location.hostname.includes('udemy.com')) {
+    video = text('li[class*="is-current"] [data-purpose="item-title"]');
+    course = text('[data-purpose="course-header-title"]') || pageTitle;
+  }
+
+  return { video: video || pageTitle, course, url: location.href };
+}
+
+async function getPageInfo(tabId) {
+  try {
+    const results = await chrome.scripting.executeScript({ target: { tabId }, func: readPageInfo });
+    return results?.[0]?.result || {};
+  } catch {
+    return {};
+  }
+}
+
+function slugify(text, maxLength) {
+  return (text || '')
+    .normalize('NFKC')
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .slice(0, maxLength)
+    .replace(/^-+|-+$/g, '');
+}
+
+function formatTimestamp(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const time = `${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
+  return { day, time };
+}
+
+function buildFilename(info, date) {
+  const video = slugify(info.video, 70);
+  const course = slugify(info.course, 50);
+  const names = [course, video].filter((name, i, all) => name && all.indexOf(name) === i);
+  const { day, time } = formatTimestamp(date);
+  return `${names.join('_') || 'transcript'}_${day}_${time}.md`;
+}
+
+function buildMarkdown(transcript, info, date) {
+  const { day, time } = formatTimestamp(date);
+  const lines = [`# ${info.video || info.course || 'Transcript'}`, ''];
+  if (info.course && info.course !== info.video) lines.push(`- Course: ${info.course}`);
+  if (info.url) lines.push(`- Source: ${info.url}`);
+  lines.push(`- Captured: ${day} ${time.replace(/-/g, ':')}`, '', transcript, '');
+  return lines.join('\n');
+}
+
+async function saveMarkdown(transcript, info) {
+  const now = new Date();
+  try {
+    await chrome.downloads.download({
+      url: 'data:text/markdown;charset=utf-8,' + encodeURIComponent(buildMarkdown(transcript, info, now)),
+      filename: buildFilename(info, now),
+      saveAs: false,
+      conflictAction: 'uniquify'
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function extractAndCopy(tabId) {
   setStatus('Working', 'loading');
 
@@ -68,9 +142,11 @@ async function extractAndCopy(tabId) {
   }
 
   const copied = await copyToClipboard(result.transcript);
-  if (!copied) throw new Error('Clipboard failed');
+  const saved = await saveMarkdown(result.transcript, await getPageInfo(tabId));
+  if (!copied && !saved) throw new Error('Clipboard failed');
 
-  setStatus('Transcript copied', 'success');
+  const message = copied && saved ? 'Copied and saved' : saved ? 'Saved to Downloads' : 'Transcript copied';
+  setStatus(message, 'success');
 }
 
 allowAccessButton.addEventListener('click', () => {

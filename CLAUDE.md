@@ -1,4 +1,4 @@
-# Captio — Claude Code Rules
+# Captio - Claude Code Rules
 
 ## CSS conventions
 

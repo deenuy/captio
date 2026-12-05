@@ -53,6 +53,12 @@ No `npm install`, no build step. Pure JS with no dependencies.
 
 Navigate to any supported video page and click the Captio icon. The transcript is copied to your clipboard automatically - timestamps removed, formatted into clean paragraphs.
 
+The same transcript is also saved to your Downloads folder as a markdown file, with no save dialog. The file is named after the course and video, followed by the date and time of capture:
+
+```
+<course>_<video>_<YYYY-MM-DD>_<HH-MM-SS>.md
+```
+
 ---
 
 ## How It Works
@@ -78,6 +84,7 @@ See [`docs/DEVELOPER.md`](docs/DEVELOPER.md) for the full technical reference.
 | `activeTab` | Read the page you're on |
 | `scripting` | Inject the extraction script |
 | `clipboardWrite` | Copy the transcript |
+| `downloads` | Save the transcript as a markdown file |
 | `offscreen` | Dark/light icon switching |
 | `https://player.hotmart.com/*` (optional) | Access Hotmart cross-origin iframe |
 
