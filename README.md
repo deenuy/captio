@@ -85,7 +85,6 @@ See [`docs/DEVELOPER.md`](docs/DEVELOPER.md) for the full technical reference.
 | `scripting` | Inject the extraction script |
 | `clipboardWrite` | Copy the transcript |
 | `downloads` | Save the transcript as a markdown file |
-| `offscreen` | Dark/light icon switching |
 | `https://player.hotmart.com/*` (optional) | Access Hotmart cross-origin iframe |
 
 ---

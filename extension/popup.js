@@ -1,7 +1,5 @@
 // Based on Ditto by Jasper van de Ree (MIT) - github.com/jaspervanderee/ditto
 
-chrome.runtime.sendMessage({ type: 'CHECK_THEME' });
-
 const statusEl = document.getElementById('status');
 const messageEl = statusEl.querySelector('.message');
 const allowAccessButton = document.getElementById('allow-video-access');

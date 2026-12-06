@@ -15,9 +15,7 @@ Captio is a Chrome Extension (Manifest V3) that extracts transcripts from course
 ```
 extension/
 ├── manifest.json        # MV3 config - permissions, icons, service worker
-├── background.js        # Service worker - icon theme switching (dark/light)
-├── offscreen.js         # matchMedia bridge for theme detection
-├── offscreen.html       # Required host document for the offscreen API
+├── background.js        # Service worker - opens the onboarding page on install
 ├── content.js           # Extraction engine - platform detection + scrapers
 ├── popup.html           # Extension popup UI shell
 ├── popup.js             # Popup logic - triggers extraction, shows status
@@ -26,9 +24,9 @@ extension/
 └── icons/               # 16/32/48/128px × light/dark/bg variants
 ```
 
-### Why an offscreen document?
+### Why one toolbar icon?
 
-MV3 service workers have no DOM, so `window.matchMedia` is unavailable in `background.js`. Chrome's Offscreen API provides a hidden document with a real DOM, used here solely to detect the system dark/light theme and relay it back to the service worker via `chrome.runtime.sendMessage`.
+The toolbar uses the `bg` icon variant (yellow mark on a solid deep-blue tile) on every theme. Chrome exposes the system dark/light preference but not the actual toolbar colour, so switching between transparent light and dark icons picks the wrong one whenever the two disagree, for example a light browser theme on a dark-mode system. A solid tile is readable on any toolbar.
 
 ---
 
@@ -40,7 +38,6 @@ MV3 service workers have no DOM, so `window.matchMedia` is unavailable in `backg
 | `scripting` | Inject `content.js` on demand |
 | `clipboardWrite` | Copy the extracted transcript |
 | `downloads` | Save the transcript as a markdown file without a save dialog |
-| `offscreen` | Theme detection via matchMedia |
 | `https://player.hotmart.com/*` (optional) | Hotmart embeds load in a cross-origin iframe; the host page can't reach it without this permission |
 
 ---
